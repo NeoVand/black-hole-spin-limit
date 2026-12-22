@@ -1,0 +1,233 @@
+\documentclass[aps,prl,onecolumn,nofootinbib,superscriptaddress,11pt]{revtex4-2}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,bm,graphicx}
+\usepackage{xr-hyper}
+\usepackage[colorlinks,allcolors=blue]{hyperref}
+\externaldocument[L-]{letter}[nocite]
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\im}{\mathrm{Im}}
+\newcommand{\re}{\mathrm{Re}}
+\newcommand{\Qc}{\mathcal Q}
+\newcommand{\Pc}{\mathcal P}
+\newcommand{\Bc}{\mathcal B}
+\newcommand{\av}[1]{\langle #1\rangle}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thesection}{S\arabic{section}}
+\setcounter{secnumdepth}{1}
+\renewcommand{\baselinestretch}{1.06}
+\setlength{\parskip}{1pt}
+
+\begin{document}
+
+\title{Supplemental Material for\\ ``Limit on the spin and charge of black holes in anti--de Sitter space''}
+\author{Mostafa `Neo' Mohsenvand}
+\affiliation{Massachusetts Institute of Technology, Cambridge, Massachusetts 02139, USA}
+
+\maketitle
+
+This supplement contains the proofs of the statements in Appendix~D of the Letter and of two remarks in Appendices~A and C. Equation numbers without the letter S refer to the Letter, and all symbols have the same meaning as there. In particular, $b=\Lambda R^2$, $c=4\pi\Qc^2/A$, $j=8\pi J/A$, $N=1-\frac13b+c$, and $\av f=\frac12\int_{-1}^1f\,\dd x$ for functions of $x$. Sections~S1 to S3 determine all horizons with $\Pc\ne0$ and $|\mu|<1$ that reach the limit \eqref{L-eq:main}. Section~S4 treats the case $\Lambda=0$. Section~S5 constructs initial data that contain these horizons. Sections~S6 and S7 show that $|\Pc|$ can be arbitrarily close to $\frac14$ without charge and spin, and what happens to the field in this limit. Section~S8 shows that the bound \eqref{L-eq:flux} on the flux is the best possible. Section~S9 lists the parameters of the extreme black holes, and Sec.~S10 extends the results to minimal surfaces.
+
+\section{Which values of $\Lambda A$, charge, spin, and asymmetry are possible}
+
+If equality holds in Eq.~\eqref{L-eq:final}, then $\bm\alpha=\mu\bm\beta$ with $\mu=(4\Pc+ij)/N$. We write
+\begin{equation}
+\begin{gathered}
+\mu=p+it,\qquad s=|\mu|^2,\qquad d=1-s,\\ H=|1+\mu x|^2,\qquad L=|1-\mu x|^2,\qquad M=|1-\mu^2|^2=d^2+4t^2 .
+\end{gathered}
+\end{equation}
+We assume $p\ne0$, which means $\Pc\ne0$, and $s<1$. Without loss of generality $t\ge0$, because $J$ changes its sign if $z$ and $w$ are replaced by $\bar z$ and $-w$. The norms in the Letter give
+\begin{equation}\label{s:norm}
+1-b-c=sN .
+\end{equation}
+There are two expressions for $\Pc$. The definition of $\mu$ gives $4\Pc=pN$. From Eq.~\eqref{L-eq:wz} one finds $|z'|^2=cM/L^2$, and therefore $4\Pc=2\av{x|z'|^2}=cM\int_{-1}^1x\,\dd x/L^2$. The two expressions agree if
+\begin{equation}\label{s:T}
+N=cT,\qquad T=\frac Mp\int_{-1}^1\frac{x\,\dd x}{L^2}=
+\begin{cases}
+\displaystyle-\frac d{t^2}+\frac M{2t^3}\arctan\frac{2t}d, & t>0,\\[8pt]
+\displaystyle\frac8{3d}, & t=0 .
+\end{cases}
+\end{equation}
+The integral follows from $L=1-2px+sx^2$ and the identities $(1/L)'=2(p-sx)/L^2$ and $2t^2/L^2=[(sx-p)/L]'+s/L$, together with $\int_{-1}^1\dd x/L=t^{-1}\arctan(2t/d)$. Equations~\eqref{s:norm} and \eqref{s:T} are linear in $b$ and $c$. Their solution is
+\begin{equation}\label{s:sol}
+c=\frac2{(3-s)T-4},\qquad b=\frac{3[(1-s)T-2]}{(3-s)T-4},\qquad j=tcT,\qquad 4\Pc=pcT .
+\end{equation}
+
+The denominator is positive. To see this, we write
+\begin{equation}
+T=\frac4d\int_0^1\frac{1-v^2}{1+4t^2v^2/d^2}\,\dd v .
+\end{equation}
+For given $s$ this decreases when $t$ increases, and $t<\sqrt s$. For $t\to\sqrt s$ it tends to $(s-1)/s+(1+s)^2s^{-3/2}\arctan\sqrt s$, which is not smaller than $\frac13(8+s-s^2)$ because $\arctan r\ge r-\frac13r^3$ for $r\ge0$. Hence $(3-s)T-4\ge\frac13(12-5s-4s^2+s^3)>0$ for $s<1$. For every $\mu$ with $p\ne0$ and $s<1$ there is therefore exactly one set of values $b$, $c>0$, $j$, $\Pc$. It remains to show that a smooth horizon with these values exists. It is then unique up to its size and the phase of $q$.
+
+\section{The four conditions at the poles}
+
+With $\Bc=b+cM/L^2$ and $\sigma=\mu/(1+\mu x)$, Eq.~\eqref{L-eq:stab} for an equality horizon is $-\frac12F''=\Bc+(F\,\re\,\sigma)'+F|\sigma|^2$. Since $\re\,\sigma=H'/2H$, $|\sigma|^2=s/H$, and $4sH-H'^2=4t^2$, this is equivalent to
+\begin{equation}\label{s:shape}
+(HF')'+\frac{4t^2}HF=-2H\Bc .
+\end{equation}
+In terms of the variable $\tau$ with $\dd\tau=\dd x/H$, it is the equation of a harmonic oscillator with a force,
+\begin{equation}\label{s:osc}
+\frac{\dd^2F}{\dd\tau^2}+4t^2F=-2H^2\Bc .
+\end{equation}
+The interval $-1<x<1$ has the length $\ell$ in $\tau$, with $2t\ell=2\arctan(2t/d)<\pi$. There is therefore exactly one solution with $F(\pm1)=0$. We have to show that its slopes are $F'(\pm1)=\mp2$.
+
+For $t>0$ let $Z=(1+\mu x)^2/H$. Because of $HZ'=2itZ$, $Z$ is a solution of Eq.~\eqref{s:shape} without the right-hand side. We multiply Eq.~\eqref{s:shape} by $Z$, integrate, and use $F(\pm1)=0$:
+\begin{equation}\label{s:slopes}
+\bigl[(1+\mu x)^2F'\bigr]_{-1}^1=-4\av{(1+\mu x)^2\Bc} .
+\end{equation}
+To evaluate the right-hand side we use $(1+\mu x)^2=(1-\mu x)^2+4\mu x$, $\av{(1-\mu x)^2/L^2}=\av{(1-\bar\mu x)^{-2}}=1/(1-\bar\mu^2)$, and $cM\av{x/L^2}=2\Pc$:
+\begin{equation}\label{s:right}
+\av{(1+\mu x)^2\Bc}=b\bigl(1+\tfrac13\mu^2\bigr)+c(1-\mu^2)+8\mu\Pc=1+\mu^2 .
+\end{equation}
+The last step follows if one writes the expression as $(b+c)+\mu^2(\frac13b-c)+2\mu pN$ and inserts $b+c=1-sN$, $\frac13b-c=1-N$, and $s+\mu^2=2p\mu$. The right-hand side of Eq.~\eqref{s:slopes} is $-4(1+\mu^2)$, and this is also the value of the left-hand side for the slopes $F'(\pm1)=\mp2$. Equation~\eqref{s:slopes} is a complex equation for two real slopes. It determines both, because the ratio of their coefficients is not real:
+\begin{equation}
+\im\,\frac{(1+\mu)^2}{(1-\mu)^2}=\frac{4dt}{|1-\mu|^4}\ne0 .
+\end{equation}
+The slopes are therefore the required ones. The two conditions that seem to be too many are satisfied because of the same relations that give the scalar product \eqref{L-eq:product}.
+
+For $t=0$ the solution is explicit. With $\mu=p$, Eq.~\eqref{s:sol} becomes Eq.~\eqref{L-eq:family}, and
+\begin{equation}\label{s:real}
+F=\frac{(1-\mu^2)(1-x^2)\,G(\mu x)}{2(3+\mu^2)(1-\mu x)^2(1+\mu x)},\qquad G(y)=y^3+y^2-3(2+\mu^2)y+6+\mu^2 .
+\end{equation}
+
+\section{The shape is positive}
+
+We show that $F>0$ for $-1<x<1$. If $b\ge0$, the force $2H^2\Bc$ in Eq.~\eqref{s:osc} is positive. The Green function of $-\dd^2/\dd\tau^2-4t^2$ with zero boundary values is positive, because $2t\ell<\pi$. Hence $F>0$.
+
+If $b<0$, the set $\Bc>0$ is an interval, because $\Bc>0$ is equivalent to an upper bound on the convex function $L$. It is not empty, because a force that is nowhere positive would give $F\le0$, in contradiction to the slopes at the poles. On an interval between a pole and the set $\Bc>0$ the force is not positive. If $\tau$ is measured from the pole and $F_0$ is the positive initial slope,
+\begin{equation}
+F(\tau)=F_0\,\frac{\sin2t\tau}{2t}-\int_0^\tau\frac{\sin2t(\tau-\tau')}{2t}\,2H^2\Bc\,\dd\tau'>0 .
+\end{equation}
+On the interval $\Bc>0$ the boundary values of $F$ are not negative and the force is positive, so $F>0$ there, too. For $t=0$ the same argument holds with $\sin(2t\tau)/2t$ replaced by $\tau$. The function $F$ is smooth on the closed interval, and with the conditions at the poles it defines a smooth metric on the sphere.
+
+This completes the determination of the horizons with $|\mu|<1$. For $|\mu|\ge1$ we have found numerical solutions with $F>0$, for example, for $\mu=1.2+i$, but $2t\ell>\pi$ if $|\mu|>1$ and $t>0$, and the proof that $F$ is positive does not apply.
+
+\section{Vanishing cosmological constant}
+
+For $b=0$, Eqs.~\eqref{s:norm} and \eqref{s:T} give $N=1+c$ and $s=(1-c)/(1+c)$. If $c$ were zero, Eq.~\eqref{L-eq:wz} would give $z=0$ and $\Pc=0$. Hence $c>0$ and $s<1$, and the results above cover all horizons with $\Lambda=0$ and $\Pc\ne0$ that reach the limit. With $d=2c/(1+c)$, the condition $N=cT$ becomes $dT=2$. For $t=0$ one has $dT=\frac83$, so $t\ne0$: Such a horizon must rotate, and it must be charged because $c>0$. We define
+\begin{equation}
+\kappa=\frac d{2t}=\frac c{|j|}=\frac{\Qc^2}{2|J|} .
+\end{equation}
+Then the condition $dT=2$ contains only $\kappa$,
+\begin{equation}\label{s:kappa}
+2\kappa\bigl[(1+\kappa^2)\arctan(1/\kappa)-\kappa\bigr]=2\int_0^1(1-v^2)\frac{\kappa^2}{\kappa^2+v^2}\,\dd v=1 .
+\end{equation}
+The second expression increases from $0$ to $\frac43$ when $\kappa$ increases from $0$ to $\infty$. There is exactly one solution,
+\begin{equation}
+\kappa_*=0.660068356688\ldots
+\end{equation}
+All horizons with $\Lambda=0$ and $\Pc\ne0$ that reach the limit therefore have the same ratio of charge and spin, independent of their area and asymmetry. Equation~\eqref{L-eq:final} gives
+\begin{equation}\label{s:ellipse}
+c=\kappa_*|j|,\qquad (1+\kappa_*^2)\,j^2+(4\Pc)^2=1 .
+\end{equation}
+Conversely, every point of this ellipse with $0<|\Pc|<\frac14$ belongs to such a horizon. For $\Pc\to0$ the horizons approach the extreme Kerr-Newman horizon with $|j|=(1+\kappa_*^2)^{-1/2}=0.8346$ and $c=0.5509$ (Fig.~\ref{s:fig}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figure_s1.pdf}
+\caption{Left: horizons with $\Lambda=0$ that reach the limit, projected on the plane of spin and polar asymmetry. The shaded disk contains all horizons with $\Lambda=0$. Black: extreme Kerr-Newman black holes. Orange: the ellipse \eqref{s:ellipse}. The two open circles do not belong to it. Right: the potential $z(x)$ of a horizon without cosmological constant, spin, and charge (Sec.~S6), for $u=0.6$ and $\Pc=0.179$. Open circles mark $x=-0.8,-0.6,\ldots,0.8$. The curve is traversed fastest near $x=1$. It is closed, so the charges vanish, and its two loops enclose opposite areas, so the spin vanishes.}\label{s:fig}
+\end{figure}
+
+\section{Initial data}
+
+We construct initial data for the Einstein-Maxwell equations that contain the horizons of Secs.~S1 to S3. The construction uses only Eq.~\eqref{L-eq:stab} with $\rho=0$ and a field $V$ of the form
+\begin{equation}\label{s:V}
+V=D\ln\psi+\frac{w\,\eta}{|\eta|^2}
+\end{equation}
+with a smooth function $\psi(x)>0$. For the horizons above, $\psi=\sqrt H=|1+\mu x|$ and $w=tF/H$. On $S^2\times\mathbb R$, with the metric $\gamma$ of Eq.~\eqref{L-eq:metric} on the sphere and the coordinate $r$ on the line, we choose
+\begin{equation}\label{s:data}
+g=\gamma+\psi^2\dd r^2,\qquad\nu=\psi^{-1}\partial_r,\qquad k=-(\nu^\flat\otimes\omega+\omega\otimes\nu^\flat),\qquad \bm E=E_\nu\nu,\qquad\bm B=B_\nu\nu ,
+\end{equation}
+where $\nu^\flat=\psi\,\dd r$ and $\omega=w\,\dd\varphi$. The form $\omega$ is smooth at the poles, because $w/F$ is smooth. Nothing depends on $r$, and the metric $g$ is complete. For the extreme Kerr black hole this is the throat studied in Ref.~\cite{Dain2010throat}.
+
+\emph{Maxwell constraints.} The densities $\sqrt{\det g}\,E^r=\sqrt{\det\gamma}\,E_\nu$ and $\sqrt{\det g}\,B^r=\sqrt{\det\gamma}\,B_\nu$ do not depend on $r$, so the divergences of $\bm E$ and $\bm B$ vanish.
+
+\emph{Momentum constraint.} The trace of $k$ vanishes, and $\bm E\times\bm B=0$. The divergence of $k$ has no components tangential to the spheres, because nothing depends on $r$ and the spheres are totally geodesic. Its component along $\nu$ is $-\psi^{-2}\mathrm{div}_\gamma(\psi^2\omega^\sharp)$, which vanishes because $\omega^\sharp$ points along $\eta$ and nothing depends on $\varphi$.
+
+\emph{Hamiltonian constraint.} The scalar curvature of $g$ is $2K-2\Delta\psi/\psi$, and $|k|^2=2|\omega|^2=2w^2/|\eta|^2$. The constraint is
+\begin{equation}
+K-\frac{\Delta\psi}\psi=\Lambda+E_\nu^2+B_\nu^2+\frac{w^2}{|\eta|^2} .
+\end{equation}
+This is Eq.~\eqref{L-eq:stab} with $\rho=0$ and the field \eqref{s:V}, because the two terms of $V$ are orthogonal and the second is free of divergence.
+
+\emph{Stability.} The spheres of constant $r$ are totally geodesic, and $k$ vanishes on pairs of tangential vectors. Hence $\theta=0$ and $\chi=0$ on each of them. The translation along $r$ moves one sphere to another with the speed $\psi>0$. The stability operator therefore gives zero when it acts on $\psi$, and its principal eigenvalue is $\lambda=0$.
+
+By the local existence theorem \cite{Rendall2005}, which also holds for the Einstein-Maxwell equations, these data determine a spacetime. They describe an infinitely long throat without an asymptotically flat or \mbox{anti--de Sitter} region, and we have not shown that one of the spheres is an outermost surface of its kind or lies on an event horizon. The spacetime is invariant under translations along $r$ and under rotations. If $r$ is made periodic, it is a cosmological model of the type studied by Gowdy, with space of the form $S^2\times S^1$. For $\Pc\ne0$ the horizons are not sections of an extreme Killing horizon, because these are all \mbox{Kerr-Newman--(anti-)de Sitter} horizons \cite{CollingKatonaLucietti2025}.
+
+\section{Horizons without charge and spin}
+
+According to Sec.~S4, a horizon with $\Lambda=0$ and $\Pc\ne0$ can reach the limit only if it rotates and is charged. The value $|\Pc|=\frac14$ can nevertheless be approached by horizons without charge and spin. We start from the horizons with $t=0$ and write $u$ for the parameter $\mu$, with $0\le u<1$. Their values are $b_0=c_0=3(1-u^2)/[2(3+u^2)]$, and their potential is $z_0=\sqrt{c_0}\,(x-u)/(1-ux)$. We keep the metric, with $F$ from Eq.~\eqref{s:real}, and $\psi=1+ux$. We set $\Lambda=0$ and $w=0$ and choose a new potential $z$ with
+\begin{equation}\label{s:speed}
+|z'|=m(x),\qquad m(x)^2=b_0+|z_0'|^2 .
+\end{equation}
+Equation~\eqref{L-eq:stab} contains $\Lambda$ and the field only in the sum $b+|z'|^2$, and this sum has not changed. Every potential that satisfies Eq.~\eqref{s:speed} therefore gives initial data \eqref{s:data} with $\Lambda=0$. Since $\av{xb_0}=0$, the asymmetry has not changed either,
+\begin{equation}
+\Pc=\frac u{3+u^2} .
+\end{equation}
+
+One can think of $z(x)$ as the path of a point in the plane. Its speed is prescribed by Eq.~\eqref{s:speed}. The distance between its end points is $2|q|$, so the charges vanish if the path is closed. For a closed path that begins and ends at $z=0$, the electromagnetic angular momentum is $j=\av{\im(\bar zz')}$, which is the area enclosed by the path, counted with its sign. We need a closed path that encloses zero area and never stops, because $m>0$. Such a path is the figure eight
+\begin{equation}
+\Gamma_0(v)=\sin v+i\sin2v,\qquad0\le v\le2\pi .
+\end{equation}
+Its derivative has no zero, and its two loops enclose equal areas in opposite directions. Let $\Gamma$ be this curve, scaled to the length $\int_{-1}^1m\,\dd x$ and parametrized by its arc length. Then
+\begin{equation}
+z(x)=\Gamma\Bigl(\int_{-1}^xm(x')\,\dd x'\Bigr)
+\end{equation}
+is smooth and satisfies Eq.~\eqref{s:speed} (Fig.~\ref{s:fig}). The result is a horizon in electrovacuum with
+\begin{equation}
+\Lambda=J=Q_E=Q_B=0,\qquad\Pc=\frac u{3+u^2} .
+\end{equation}
+When $u$ increases from $0$ to $1$, $\Pc$ increases continuously from $0$ to $\frac14$, and an exchange of the poles changes its sign. Hence every value $|\Pc|<\frac14$ occurs for horizons of the same area without charge and spin.
+
+\section{The approach to the largest asymmetry}
+
+For $\Lambda=0$ let $f=1+x$. By Eqs.~\eqref{L-eq:geom}, $R^2\av{|Df|^2+f^2K}=2$. If Eq.~\eqref{L-eq:stab} is multiplied by $f^2$ and averaged, an integration by parts gives $\av{R^2|Df-fV|^2+(1+x)^2(|z'|^2+\rho)}=2$, and therefore $\av{(1+x)^2|z'|^2}\le2$. Since $(1+x)^2-(1-x)^2=4x$ and $\av{x|z'|^2}=2\Pc$,
+\begin{equation}\label{s:tip}
+0\le\av{(1-x)^2|z'|^2}=\av{(1+x)^2|z'|^2}-8\Pc\le2-8\Pc .
+\end{equation}
+This proves again that $\Pc\le\frac14$. If $\Pc=\frac14$, then $z'=0$ for $x<1$ and, because $z$ is smooth, everywhere. This would mean $\Pc=0$. Hence $\Pc<\frac14$ for every horizon with $\Lambda=0$.
+
+Equation~\eqref{s:tip} also shows what happens in any sequence of horizons for which $\Pc$ approaches $\frac14$. For $0<\epsilon<2$,
+\begin{equation}
+\frac12\int_{-1}^{1-\epsilon}|z'|^2\,\dd x\le\frac{2-8\Pc}{\epsilon^2} .
+\end{equation}
+We keep $R$ fixed in the sequence. The normal fields disappear everywhere except in an arbitrarily small neighborhood of the pole $x=1$. Since $\av{|z'|^2}\le1$ and $\av{x|z'|^2}\to\frac12$, the measure $\frac12|z'|^2\dd x$ tends to $\frac12\delta(x-1)\,\dd x$. For $\Pc\to-\frac14$ the same holds at the other pole.
+
+\section{The bound on the flux is the best possible}
+
+We show that the bound \eqref{L-eq:flux} cannot be improved for $\Pc=0$. We take an extreme horizon of Appendix~C with the parameters $a$ and $b$ and the charge $c_0>0$. Its potential satisfies $(1-iax)z_0=\sqrt{c_0}\,(x-ia)$ if the phase of the charge is chosen as zero. We keep $F$, $w$, and $b$, and we multiply $z_0'$ by a constant phase on each half of the horizon,
+\begin{equation}
+z'=e_-z_0'\quad(x<0),\qquad z'=e_+z_0'\quad(x>0),\qquad e_\pm=\frac{\mp1+ia}{\sqrt{1+a^2}} .
+\end{equation}
+Because $|z'|=|z_0'|$, Eq.~\eqref{L-eq:stab} remains satisfied with $\rho=0$, and $\Pc=0$. With $z(-1)=0$ one finds
+\begin{equation}
+(1-iax)\,z=\sqrt{c_0(1+a^2)}\;(1-|x|) .
+\end{equation}
+Hence $z(1)=0$, and the horizon has no charge. The function $g=(1-iax)z$ has a derivative of constant modulus with opposite signs on the two halves. It follows that $\av{\overline{(xz)'}\,g'}=0$. The first and the third component of $\bm\alpha-ia\bm\beta$ vanish, and the second is $g'$. Therefore $\av{\bar{\bm\beta}\cdot(\bm\alpha-ia\bm\beta)}=0$, which means that $\mu=ia$ for the new horizon. Its deficit is $\av{|\bm\alpha-\mu\bm\beta|^2}=\av{|g'|^2}=c_0(1+a^2)=|z(0)|^2$. This is equality in Eq.~\eqref{L-eq:flux}. The simplest example is $a=b=0$: a round sphere with $R\,E_\nu=1$ on one half and $-1$ on the other.
+
+The field of this example jumps at $x=0$. Smooth fields come arbitrarily close to it. Let $z'=e^{i\chi(x)}z_0'$ with a smooth function $\chi$ that is constant for $|x|>\epsilon$ and satisfies $\chi(-x)=\pi-\chi(x)$. Then $|z'|$ has not changed, so that $\rho=0$ and $\Pc=0$, and Sec.~S5 gives initial data in electrovacuum. Since $z_0'(-x)$ is the complex conjugate of $z_0'(x)$, $z'(-x)$ is minus the complex conjugate of $z'(x)$. The charge therefore vanishes if one real number, $\im\int_0^1z'\dd x$, is zero. This is achieved by a small change of the constant values of $\chi$. For $\epsilon\to0$ the two sides of Eq.~\eqref{L-eq:flux} approach each other. The construction covers every $\Lambda$ and every $J$ below the limit, because $a=j/(1-\frac13b)$ and $c_0=[1-b-a^2(1-\frac13b)]/(1+a^2)>0$ exist for all these values.
+
+\section{The extreme black holes}
+
+Appendix~C of the Letter gives the shape of the horizons that reach the limit with $\Pc=0$ in terms of $a$ and $b$. It belongs to the extreme \mbox{Kerr-Newman--(anti-)de Sitter} black hole with the horizon radius $r_+$, the rotation parameter $a_0=ar_+$, the charge parameters $\Xi(Q_E,Q_B)$, and the mass parameter $m$, where
+\begin{equation}
+r_+^2=\frac{R^2}{1+a^2-\frac13a^2b},\qquad\beta=\tfrac13\Lambda r_+^2,\qquad\Xi=1+\beta a^2,\qquad m=r_+\bigl[1-\beta(2+a^2)\bigr] .
+\end{equation}
+The radial function of this solution has a double root at $r_+$,
+\begin{equation}
+(r^2+a_0^2)\bigl(1-\tfrac13\Lambda r^2\bigr)-2mr+\Xi^2\Qc^2=(r-r_+)^2\bigl[1-\beta\bigl(2+a^2+(1+r/r_+)^2\bigr)\bigr] ,
+\end{equation}
+and its angular momentum $a_0m/\Xi^2$ agrees with $j=a(1-\frac13b+c)$. The horizon is stable with $\lambda=0$. On a stationary horizon $\chi=0$ and $U=\Lambda+E_\nu^2+B_\nu^2$. On an axisymmetric section the part of $X$ along the meridians is a gradient $Du$. With $h=1+a^2x^2$, Eq.~\eqref{L-eq:stab} for $\rho=0$ and $y=iaF/(1+iax)$ gives $\Delta\sqrt h=(K-U-w^2/|\eta|^2)\sqrt h$, and it follows that the stability operator \eqref{L-eq:op} gives zero when it acts on the positive function $e^u\sqrt h$.
+
+\section{Stable minimal surfaces}
+
+Let $S$ be a stable minimal surface in a hypersurface with $\mathrm{tr}\,k=0$, the case considered in Ref.~\cite{DainReiris2011}, and let the conditions on symmetry, smoothness, and matter be the same as in the Letter. The scalar curvature of the hypersurface is $|k|^2+2\Lambda+16\pi T(n,n)$, and $\frac12|k|^2\ge w^2/|\eta|^2$. The stability of $S$ therefore implies that the lowest eigenvalue $\kappa_0$ of the operator $-R^2\Delta+R^2K-b-|z'|^2-w^2/F$ is not negative. The function $w^2/F$ is smooth at the poles. The eigenfunction $\psi$ that belongs to $\kappa_0$ is positive, and it is axisymmetric because it is unique up to a factor. With
+\begin{equation}
+V=D\ln\psi+\frac{w\,\eta}{|\eta|^2}
+\end{equation}
+the two terms are orthogonal and the second is free of divergence, so that $R^2(K-\mathrm{div}V-|V|^2)=b+|z'|^2+\kappa_0$. This is Eq.~\eqref{L-eq:stab} with $\rho=\kappa_0\ge0$. The proof in the Letter uses nothing else.
+
+\bibliography{references}
+
+\end{document}

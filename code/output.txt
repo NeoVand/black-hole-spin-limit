@@ -1,0 +1,110 @@
+== two_vectors.py
+3000 random horizons, two thirds with psi depending on phi; worst relative error
+  |P|^2+<rho>=C          1.8e-15
+  |W|^2+<x^2 rho>=H      2.4e-15
+  (P,W)=j                3.1e-16
+  deficit identity       1.8e-15
+  |P^|^2=C               1.8e-15
+  |W^|^2=H               2.4e-15
+  (P^,W^)=j              3.1e-16
+  (P^,IW^)=-2M1          1.5e-15
+violations: without the asymmetry 0, with it 0, stronger form with |w| 0; largest (j^2+4M1^2)/CH 0.346, largest share of M1 0.339
+
+== asymmetry.py
+conductor: P 0.091000000000, Q E0 0.091000000000
+conductor: P -0.120000000000, Q E0 -0.120000000000
+B 0.10: Lambda R^2 = 0.49336, Q^2/R^2 = 0.49336, P = 0.033223, min F 2.0e-03
+B 0.30: Lambda R^2 = 0.44175, Q^2/R^2 = 0.44175, P = 0.097087, min F 2.0e-03
+B 0.50: Lambda R^2 = 0.34615, Q^2/R^2 = 0.34615, P = 0.153846, min F 2.0e-03
+B 0.70: Lambda R^2 = 0.21920, Q^2/R^2 = 0.21920, P = 0.200573, min F 2.0e-03
+B 0.90: Lambda R^2 = 0.07480, Q^2/R^2 = 0.07480, P = 0.236220, min F 2.0e-03
+B 0.97: Lambda R^2 = 0.02249, Q^2/R^2 = 0.02249, P = 0.246137, min F 1.9e-03
+closed form against the numerical solution: 9.7e-13
+complex inner product = 2 M1 - i j, worst error 4.8e-14; largest (j^2+(4P)^2+(c+b/3)^2)/(1-2b/3)^2 on random data 0.587
+
+== exact_solutions.py
+4000 exact horizons, both signs of Lambda and of the charge
+  j from the data on the horizon against 2aM/(Xi^2 R^2), worst  4.4e-12
+  violations: the inequality without the asymmetry 0, bound for any charge 0, bound with |J_K|+|J_EM| 0, weaker bound for Lambda < 0 0
+  the two sides of the inequality without the asymmetry differ with the sign of the temperature in every case
+5786 random surfaces with the largest Lambda that stability allows: 0 violations, least relative margin 7.3e-03
+
+== extreme_horizons.py
+ODE 0 | ODE in Y 0 | Y'''+8bsx 0 | F'(1) -2
+constant lost by differentiating 0
+charge 0 | area 0 | Lambda R^2 0 | Eq.24 0
+Delta 0 | 2a0m/(Xi^2R^2)=aH 0
+ff''-v^2/f^2 0
+
+== flux_bound.py
+P/(Q E0) on a Schwarzschild horizon in a uniform field: 0.333333
+60000 random horizons: violations 0; largest ratio of the two sides: uncharged 0.478, charged 0.570
+mu=0.90+0.1310i: Lambda R^2 -0.0001, charge 0.0946, spin 0.1434, P 0.24629, min F 2.0e-03
+mu=0.99+0.0149i: Lambda R^2 0.0000, charge 0.0099, spin 0.0150, P 0.24996, min F 1.9e-03
+
+== flux_bound_sharp.py
+caps and charges: 300000 tests, violations 0, largest ratio 0.454
+a=0.0 Lambda R^2=  0.0: charge 0.0e+00, spin 0.0000, P -2.8e-17, flux^2/(pi A) 1.0000000000, bound 1.0000000000
+a=0.6 Lambda R^2=  0.0: charge 4.9e-16, spin 0.6000, P 0.0e+00, flux^2/(pi A) 0.6400000000, bound 0.6400000000
+a=1.0 Lambda R^2=  0.0: charge 0.0e+00, spin 1.0000, P 0.0e+00, flux^2/(pi A) 0.0000000000, bound 0.0000000000
+a=0.8 Lambda R^2= -2.0: charge 1.6e-15, spin 1.3333, P 0.0e+00, flux^2/(pi A) 1.9333333333, bound 1.9333333333
+a=1.2 Lambda R^2= -5.0: charge 3.9e-15, spin 3.2000, P -5.6e-17, flux^2/(pi A) 2.1600000000, bound 2.1600000000
+a=0.5 Lambda R^2=  0.4: charge 2.4e-16, spin 0.4333, P -6.9e-18, flux^2/(pi A) 0.3833333333, bound 0.3833333333
+Kerr a=0.300: flux^2/(pi A) 9.3145e-05 | (1-j^2)^2 B^2r^2(1+e^2)/4 9.3145e-05 
+Kerr a=0.900: flux^2/(pi A) 2.6464e-05 | (1-j^2)^2 B^2r^2(1+e^2)/4 2.6464e-05 
+Kerr a=0.990: flux^2/(pi A) 3.4880e-06 | (1-j^2)^2 B^2r^2(1+e^2)/4 3.4880e-06 
+Kerr a=0.999: flux^2/(pi A) 3.8269e-07 | (1-j^2)^2 B^2r^2(1+e^2)/4 3.8269e-07 
+
+== flux_bound_smooth.py
+a=0.0 Lambda R^2= 0.0 eps=0.050: |charge| 2.7e-02  P 4.7e-16  flux^2/(pi A)/bound = 0.97154
+a=0.0 Lambda R^2= 0.0 eps=0.005: |charge| 2.7e-03  P 4.7e-16  flux^2/(pi A)/bound = 0.99683
+a=0.6 Lambda R^2= 0.0 eps=0.050: |charge| 4.9e-15  P -4.6e-16  flux^2/(pi A)/bound = 0.97966
+a=0.6 Lambda R^2= 0.0 eps=0.005: |charge| 1.3e-13  P -4.2e-16  flux^2/(pi A)/bound = 0.99798
+a=0.8 Lambda R^2=-2.0 eps=0.050: |charge| 1.3e-15  P 4.3e-16  flux^2/(pi A)/bound = 0.98122
+a=0.8 Lambda R^2=-2.0 eps=0.005: |charge| 4.3e-13  P 4.2e-16  flux^2/(pi A)/bound = 0.99813
+a=1.2 Lambda R^2=-5.0 eps=0.050: |charge| 2.1e-15  P 1.2e-15  flux^2/(pi A)/bound = 0.98278
+a=1.2 Lambda R^2=-5.0 eps=0.005: |charge| 3.1e-13  P 1.2e-15  flux^2/(pi A)/bound = 0.99830
+Kerr a/M=0.3: 8 pi J/A = 0.153536, a/r_+ = 0.153536, a/M = 0.3
+Kerr a/M=0.9: 8 pi J/A = 0.626789, a/r_+ = 0.626789, a/M = 0.9
+
+== equality_family_exact.py
+F = (m - 1)*(m + 1)*(x - 1)*(x + 1)*(m**3*x**3 - 3*m**3*x + m**2*x**2 + m**2 - 6*m*x + 6)/(2*(m**2 + 3)*(m*x - 1)**2*(m*x + 1))
+F(-1) 0 F'(1) -2 F'(-1) 2
+equation 0
+P m/(m**2 + 3) | (4 P)^2 - (1-b-c)(1-b/3+c) = 0
+
+== equality_family_stability.py
+  beta alpha |    b      c   |    j      M1   | lowest eigenvalue | (j^2+4M1^2)/CH | <|w|>, |e|     | poles F(-1), F'(-1)
+ 0.200  0.60 | -0.1902 0.5463 |  0.9658 -0.1610 | -4.9e-14         | 1.000000000000 | 0.4829 0.4829 | -2e-13 2.00000000
+ 0.500  0.50 | -0.1439 0.4133 |  0.7306 -0.3653 | +4.3e-14         | 1.000000000000 | 0.3653 0.3653 | +8e-14 2.00000000
+ 0.800  0.80 | -2.2631 0.4463 |  1.7605 -0.8803 | -5.8e-14         | 1.000000000000 | 0.8803 0.8803 | -1e-13 2.00000000
+ 0.200  1.00 | -2.7567 0.8633 |  2.7822 -0.2782 | -4.4e-14         | 1.000000000000 | 1.3911 1.3911 | -8e-14 2.00000000
+ 0.300  0.45 |  0.0941 0.4817 |  0.6526 -0.2175 | -3.9e-15         | 1.000000000000 | 0.3263 0.3263 | -2e-14 2.00000000
+ 0.500  0.00 |  0.3462 0.3462 |  0.0000 -0.3077 | +2.5e-14         | 1.000000000000 | 0.0000 0.0000 | +6e-14 2.00000000
+ 0.001  0.55 | -0.0265 0.5538 |  0.8594 -0.0008 | +1.6e-14         | 1.000000000000 | 0.4297 0.4297 | +7e-14 2.00000000
+
+== equality_family_closed_form.py
+kappa* = 0.660068356688338
+integral form 2 int (1-u^2) k^2/(k^2+u^2) = 1.000000000000 ; limits 0 and 1.333333
+mu=(1+i)/2: T-(5 atan 2 - 2) = 0.0e+00 ; b -0.14390018 c 0.41327788 j 0.73062230 P 0.18265558
+250 random mu, |mu|<1: worst difference from the direct solution 1.2e-11, smallest F inside 2.0e-03, smallest denominator 2.485
+Lambda=0: 40 surfaces, P from 0.0078 to 0.2500; Q^2/2J-kappa* worst 2.2e-15; ellipse worst 1.8e-15
+meeting point j 0.83458318 c 0.55088195
+
+== initial_data.py
+mu=0.50+0.000i  Lambda R^2 0.3462  worst residual 6.9e-09
+mu=0.50+0.500i  Lambda R^2 -0.1439  worst residual 9.8e-09
+mu=0.80+0.800i  Lambda R^2 -2.2631  worst residual 2.9e-08
+mu=0.90+0.131i  Lambda R^2 -0.0001  worst residual 5.3e-08
+
+== horizons_without_charge.py
+   u    |  P (computed)  u/(3+u^2) | charge |q|   spin j     | constraint residual | min F      | <(1-x)^2|z'|^2> <= 2-8P
+ 0.000 | 0.0000000000  0.0000000000 | 9.8e-12   -2.7e-15 | 7.0e-09             | 2.0e-03    | 1.3333 <= 2.0000
+ 0.300 | 0.0970873786  0.0970873786 | 1.1e-11   +8.5e-14 | 8.8e-09             | 2.0e-03    | 0.9061 <= 1.2233
+ 0.600 | 0.1785714286  0.1785714286 | 1.7e-11   -1.7e-12 | 3.5e-09             | 2.0e-03    | 0.4762 <= 0.5714
+ 0.900 | 0.2362204724  0.2362204724 | 7.5e-11   -8.7e-12 | 3.5e-10             | 2.0e-03    | 0.1050 <= 0.1102
+ 0.970 | 0.2461366693  0.2461366693 | 1.4e-10   -1.1e-11 | 1.0e-09             | 1.9e-03    | 0.0304 <= 0.0309
+ 0.995 | 0.2493718712  0.2493718711 | 1.4e-10   -9.6e-12 | 8.8e-09             | 1.5e-03    | 0.0050 <= 0.0050
+
+== largest_asymmetry.py
+20000 random stable surfaces at Lambda=0: violations 0, largest P 0.1662
