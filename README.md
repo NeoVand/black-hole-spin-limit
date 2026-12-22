@@ -22,7 +22,7 @@ The Letter also bounds the electric and magnetic fields normal to an uncharged h
 | `paper/supplement.tex` | the Supplemental Material |
 | `code/` | the checks and the programs that draw the figures |
 | `code/output.txt` | the output of all checks |
-| `site/` | the web page; `make_cloud.mjs` computes the horizons in its picture, `check_cloud.mjs` checks them, `build.py` assembles `index.html` |
+| `site/` | the web page; `make_cloud.mjs` computes the horizons in its picture, `check_cloud.mjs` checks them, `formulas.py` typesets the formulas, `build.py` assembles `index.html` |
 
 ## Run the checks
 
@@ -61,4 +61,4 @@ With `--figures` the figures are drawn again, which needs a LaTeX installation.
 
 The programs and the source of the web page are available under the MIT license. The license does not cover the paper: the
 Letter, the Supplemental Material, and their figures, © 2026 Mostafa Mohsenvand, all rights reserved. The typeface of the web
-page has [its own license](site/fonts/OFL.txt). See [LICENSE](LICENSE).
+page has [its own license](site/fonts/OFL.txt), and so do [the icons](site/icons/LICENSE.md), which are from Hugeicons. See [LICENSE](LICENSE).

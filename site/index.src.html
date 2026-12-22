@@ -19,83 +19,134 @@
 <script type="module" src="main.js"></script>
 </head>
 <body>
-<header class="hero">
-  <canvas id="dome" tabindex="0" role="img" aria-label="A dome filled with dots. The dome is the limit on spin, charge and field asymmetry. Each dot is a computed black hole horizon, and all of them lie inside. Turn the dome with the arrow keys or by dragging."></canvas>
-  <img class="still" alt="" hidden>
-  <span class="axis" id="ax-spin" aria-hidden="true">spin</span>
-  <span class="axis" id="ax-charge" aria-hidden="true">charge</span>
-  <span class="axis" id="ax-asym" aria-hidden="true">asymmetry</span>
+<!-- Icons: Hugeicons, MIT License, copyright (c) 2025 Hugeicons; the license is in icons/LICENSE.md. -->
+<div class="page">
 
-  <div class="say">
-    <h1>How much spin and charge can a black hole hold?</h1>
-    <p>The dome is the limit for a horizon of a given area. Every dot is a horizon computed from the equations of Einstein and Maxwell. Move the cosmological constant, and the dome and the dots move with it. No dot gets out.</p>
-    <p class="read"><a href="letter.pdf">Read the paper</a> <span>5 pages, PDF</span></p>
-  </div>
-
-  <div class="turn">
-    <label for="lam">Cosmological constant <output id="word" for="lam">zero, close enough for our universe</output></label>
-    <input id="lam" type="range" min="-1.8" max="0.8" step="0.01" value="0">
-    <ul class="key">
-      <li><i class="a"></i>spin from rotation</li>
-      <li><i class="b"></i>spin held by the field</li>
-      <li><i class="ab"></i>half and half</li>
-    </ul>
-  </div>
-  <button id="theme" type="button">Night</button>
+<header class="top">
+  <p>Mostafa ‘Neo’ Mohsenvand</p>
+  <nav>
+    <a href="https://github.com/NeoVand/black-hole-spin-limit" aria-label="Programs on GitHub">{{icon:github}}<span>GitHub</span></a>
+    <button id="theme" type="button"><i class="to-day">{{icon:sun}}</i><i class="to-night">{{icon:moon}}</i><span id="theme-word">Night</span></button>
+  </nav>
 </header>
 
 <main>
-  <div class="limit" role="img" aria-label="(8 pi J over A) squared plus (4 P) squared plus (4 pi Q squared over A plus Lambda A over 12 pi) squared is at most (1 minus Lambda A over 6 pi) squared">{{limit-a}}{{limit-b}}</div>
+<div class="hero">
+  <div class="say">
+    <h1>How much <span class="J">spin</span> and <span class="Q">charge</span> can a black hole hold?</h1>
+    <p>The dome is the limit for a horizon of a given <span class="A">area</span>. Every dot is a horizon computed from the equations of Einstein and Maxwell. Its color shows what it has most of: <span class="J">spin</span>, <span class="Q">charge</span>, or <span class="P">asymmetry</span>.</p>
+    <p>Move the <span class="L">cosmological constant</span>, and the dome and the dots move with it. No dot gets out.</p>
+    <p class="go"><a class="main" href="letter.pdf">{{icon:letter}}Read the paper</a><a href="supplement.pdf">{{icon:supplement}}Supplement</a></p>
+  </div>
 
-  <section>
-    <h2>The limit</h2>
-    <div>
-      <p><i>A</i> is the area of the horizon, <i>J</i> its spin, {{Q}} its charge, and {{lam}} the cosmological constant. The asymmetry {{P}} says how much stronger the electric and magnetic fields are at one pole than at the other. The formula describes a ball, and the dome is the part of it above zero charge.</p>
+  <figure>
+    <div class="stage">
+      <canvas id="dome" tabindex="0" role="img" aria-label="A dome filled with dots. The dome is the limit on spin, charge and field asymmetry. Each dot is a computed black hole horizon, and all of them lie inside. Turn the dome with the arrow keys or by dragging."></canvas>
+      <img class="still" alt="" hidden>
+      <span class="axis J" id="ax-spin" aria-hidden="true">spin {{J}}</span>
+      <span class="axis Q" id="ax-charge" aria-hidden="true">charge {{Q}}</span>
+      <span class="axis P" id="ax-asym" aria-hidden="true">asymmetry {{P}}</span>
     </div>
-  </section>
-
-  <section>
-    <h2>What is new</h2>
-    <div>
-      <p>For a zero or positive cosmological constant, the limit on spin and charge had been proved. For a negative one, the case of anti–de Sitter space, Jörg Hennig conjectured it in 2014. The Letter proves the conjecture and treats all three cases at once. The horizon must be stable, symmetric about an axis, and closed like a sphere. The black hole may change with time and may be surrounded by matter.</p>
-      <p>The asymmetry was not part of the conjecture. We know of no earlier formula that contains it.</p>
+    <div class="turn">
+      <p class="name"><label for="lam" class="L">Cosmological constant {{L}}</label> <output id="word" for="lam">flat space, close to our universe</output></p>
+      <div class="slide"><input id="lam" type="range" min="-1.2" max="0.8" step="0.01" value="0"></div>
+      <p class="ends" aria-hidden="true"><span>negative</span><span class="zero">zero</span><span>positive</span></p>
+      <p class="hint" aria-hidden="true">{{icon:drag}}Drag the dome to turn it</p>
     </div>
-  </section>
+  </figure>
+</div>
 
-  <section>
-    <h2>The proof is one dot product</h2>
-    <div>
-      <p>The shape, the rotation, and the fields of a stable horizon can be combined into two vectors. Their lengths contain the charge and the cosmological constant, and their product contains the spin and the asymmetry.</p>
-      <div class="math" role="img" aria-label="The mean of alpha squared is 1 minus b minus c. The mean of beta squared is 1 minus b over 3 plus c. The mean product of alpha and beta is 4 P minus i j.">{{la}}{{lb}}{{product}}</div>
-      <p>The product of two vectors is never larger than the product of their lengths. That is the limit.</p>
-      <p class="aside" role="img" aria-label="b is Lambda A over 4 pi, c is 4 pi Q squared over A, j is 8 pi J over A">{{defs}}</p>
+<section class="law">
+  <h2>The limit</h2>
+  <div class="limit" role="img" aria-label="(8 pi J over A) squared plus (4 P) squared plus (4 pi Q squared over A plus Lambda A over 12 pi) squared is at most (1 minus Lambda A over 6 pi) squared">{{limit-1}}{{limit-2}}{{limit-3}}</div>
+  <dl>
+    <div class="is-J"><dt class="J">{{icon:spin}}<i>{{J}}</i><b>Spin</b></dt><dd>The angular momentum of the horizon. It comes from the rotation of the horizon and from its electric and magnetic fields.</dd></div>
+    <div class="is-P"><dt class="P">{{icon:asymmetry}}<i>{{P}}</i><b>Asymmetry</b></dt><dd>How much stronger the electric and magnetic fields are at one pole than at the other. It is zero if both halves are alike.</dd></div>
+    <div class="is-Q"><dt class="Q">{{icon:charge}}<i>{{Q}}</i><b>Charge</b></dt><dd>The electric charge of the horizon, taken together with its magnetic charge if it has one.</dd></div>
+    <div class="is-L"><dt class="L">{{icon:universe}}<i>{{L}}</i><b>Cosmological constant</b></dt><dd>How empty space curves by itself. Negative in <span class="one">anti–de Sitter</span> space, zero in flat space, slightly positive in our universe.</dd></div>
+    <div class="is-A"><dt class="A">{{icon:area}}<i>{{A}}</i><b>Area</b></dt><dd>The area of the horizon, which is the size of the black hole. All the other quantities are measured against it.</dd></div>
+  </dl>
+  <p class="note">The formula describes a ball, and the dome is the part of it above zero <span class="Q">charge</span>. Newton’s constant and the speed of light are set to 1.</p>
+</section>
+
+<section class="row">
+  <h2>Conjectured in 2014, proved here</h2>
+  <div>
+    <p>For a zero or positive <span class="L">cosmological constant</span>, the limit on <span class="J">spin</span> and <span class="Q">charge</span> had been proved. For a negative one, the case of <span class="one">anti–de Sitter</span> space, Jörg Hennig conjectured it in 2014. The Letter proves the conjecture and treats all three cases at once.</p>
+    <p>The <span class="P">asymmetry</span> was not part of the conjecture. We know of no earlier formula that contains it.</p>
+    <div class="pair">
+      <div>
+        <h3>The horizon must be</h3>
+        <ul class="icons">
+          <li>{{icon:stable}}stable</li>
+          <li>{{icon:axis}}symmetric about an axis</li>
+          <li>{{icon:sphere}}closed like a sphere</li>
+        </ul>
+      </div>
+      <div>
+        <h3>The black hole may</h3>
+        <ul class="icons">
+          <li>{{icon:time}}change with time</li>
+          <li>{{icon:matter}}be surrounded by matter, if the energy of the matter is never negative and never moves faster than light</li>
+        </ul>
+      </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section>
-    <h2>Two consequences</h2>
+<section class="row">
+  <h2>The proof is one dot product</h2>
+  <div>
+    <p>The shape, the rotation, and the fields of a stable horizon can be combined into two vectors. Their lengths contain the <span class="Q">charge</span> and the <span class="L">cosmological constant</span>. Their product contains the <span class="J">spin</span> and the <span class="P">asymmetry</span>.</p>
+    <dl class="steps" aria-label="The mean of alpha squared is 1 minus b minus c. The mean of beta squared is 1 minus b over 3 plus c. The mean product of alpha and beta is 4 P minus i j.">
+      <div><dt>{{alpha}}</dt><dd>length of the first vector, squared</dd></div>
+      <div><dt>{{beta}}</dt><dd>length of the second vector, squared</dd></div>
+      <div><dt>{{product}}</dt><dd>product of the two</dd></div>
+    </dl>
+    <p>The product of two vectors is never larger than the product of their lengths. That is the limit.</p>
+    <p class="note">The small letters are the same quantities measured against the <span class="A">area</span>:</p>
+    <p class="short" role="img" aria-label="b is Lambda A over 4 pi, c is 4 pi Q squared over A, j is 8 pi J over A">{{is-b}}{{is-c}}{{is-j}}</p>
+  </div>
+</section>
+
+<section class="row">
+  <h2>Two consequences</h2>
+  <div class="follow">
     <div>
-      <p>An uncharged black hole pushes the field out. The closer it comes to its largest spin, the weaker the electric and magnetic fields that enter its horizon must be. At the limit, no field enters.</p>
-      <p>If the field of a horizon at the limit is stronger at one pole, then exactly half of the horizon’s spin is electromagnetic. For a zero cosmological constant, this also fixes its charge: {{ratio}} is always 0.66007.</p>
+      {{icon:shield}}
+      <h3>The field is pushed out</h3>
+      <p>The closer a black hole without <span class="Q">charge</span> comes to its largest <span class="J">spin</span>, the weaker the electric and magnetic fields that enter its horizon must be. At the limit, no field enters.</p>
     </div>
-  </section>
+    <div>
+      {{icon:magnet}}
+      <h3>Half of the spin is electromagnetic</h3>
+      <p>This holds for every horizon at the limit whose field is stronger at one pole. For a zero <span class="L">cosmological constant</span>, it also fixes the <span class="Q">charge</span>: {{ratio}} is always 0.66007.</p>
+    </div>
+  </div>
+</section>
 
-  <section>
-    <h2>Read and check</h2>
-    <ul class="links">
-      <li><a href="letter.pdf">The Letter</a> <span>5 pages, PDF</span></li>
-      <li><a href="supplement.pdf">Supplemental Material</a> <span>9 pages, PDF</span></li>
-      <li><a href="https://github.com/NeoVand/black-hole-spin-limit">Programs</a> <span>the tests of the formulas, on GitHub</span></li>
-    </ul>
-  </section>
+<section class="row">
+  <h2>Read and check</h2>
+  <ul class="links">
+    <li>{{icon:letter}}<a href="letter.pdf">The Letter</a> <span>5 pages, PDF</span></li>
+    <li>{{icon:supplement}}<a href="supplement.pdf">Supplemental Material</a> <span>9 pages, PDF</span></li>
+    <li>{{icon:programs}}<a href="https://github.com/NeoVand/black-hole-spin-limit">Programs</a> <span>the tests of the formulas, on GitHub</span></li>
+  </ul>
+</section>
+
+<section class="row quiet">
+  <h2>About the picture</h2>
+  <div>
+    <p>When the <span class="L">cosmological constant</span> moves, each horizon keeps its <span class="A">area</span>, its shape, and its rotation, and only the strength of its field changes. A dot fades where no such horizon exists. The line on the dome marks the extreme black holes of Kerr and Newman and their relatives in other universes.</p>
+  </div>
+</section>
 </main>
 
 <footer>
-  <div>
   <p>Mostafa ‘Neo’ Mohsenvand, Massachusetts Institute of Technology, December 2026.</p>
-  <p>About the picture: when the cosmological constant moves, each horizon keeps its area, its shape, and its rotation, and only the strength of its field changes. A dot fades where no such horizon exists. The line on the dome marks the extreme black holes of Kerr and Newman and their relatives in other universes.</p>
   <p>AI tools were used substantially in this work. The Letter says which ones and for what.</p>
-  </div>
+  <p>Icons by <a href="https://hugeicons.com">Hugeicons</a>.</p>
 </footer>
+</div>
 </body>
 </html>

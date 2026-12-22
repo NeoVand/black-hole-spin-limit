@@ -1,22 +1,28 @@
-"""Puts the formulas (math/*.svg) into index.src.html and writes index.html."""
+"""Puts the formulas (math/*.svg, made by formulas.py) and the icons (icons/*.svg, from Hugeicons) into index.src.html and writes index.html."""
 import pathlib
 import re
 
-DEPTH = {"P": .001, "Q": 1.2, "lam": .001, "ratio": 3.0, "defs": 3.0}      # how far a formula in a line of text hangs below the line, in points
 here = pathlib.Path(__file__).resolve().parent
+seen = {}
+POINTS = 10.6           # so many points of the typesetting are one em of the page; the letters of the text and of the formulas then have the same height
 
 
-def formula(m):
-    name = m[1]
+def formula(name):
     s = (here / "math" / (name + ".svg")).read_text().strip()
-    s = re.sub(r"(id='|xlink:href='#|href='#)", lambda k: k[1] + name + "-", s)
-    w, h = re.search(r"width='([\d.]+)pt' height='([\d.]+)pt'", s).groups()
-    style = "height:%.3fem" % (float(h) / 10.6)
-    log = DEPTH.get(name)
-    if log:
-        style += ";width:%.3fem;vertical-align:-%.3fem" % (float(w) / 10.6, log / 10.6)
-    return re.sub(r"width='[\d.]+pt' height='[\d.]+pt'", "aria-hidden='true' style='%s'" % style, s, count=1)
+    seen[name] = seen.get(name, 0) + 1         # every copy gets its own ids
+    s = re.sub(r"(id='|xlink:href='#)", lambda k: "%s%s%d-" % (k[1], name, seen[name]), s)
+    s = re.sub(r"<use ([^>]*)xlink:href=", r"<use \1href=", s).replace(" xmlns:xlink='http://www.w3.org/1999/xlink'", "").replace(" version='1.1' xmlns='http://www.w3.org/2000/svg'", "")
+    depth, w, h = (float(x) / POINTS for x in re.search(r"data-depth='([\d.]+)' width='([\d.]+)pt' height='([\d.]+)pt'", s).groups())
+    s = re.sub(r"(\d\.\d{3})\d+", r"\1", s)
+    return re.sub(r"<svg data-depth='[\d.]+' width='[\d.]+pt' height='[\d.]+pt'", "<svg class='tex' aria-hidden='true' style='width:%.3fem;height:%.3fem;vertical-align:%.3fem'" % (w, h, -depth), s, count=1)
+
+
+def icon(name):
+    s = (here / "icons" / (name + ".svg")).read_text()
+    return s[s.index("<svg"):].strip().replace('xmlns="http://www.w3.org/2000/svg"', 'class="icon" aria-hidden="true"')
 
 
 html = (here / "index.src.html").read_text()
-(here / "index.html").write_text(re.sub(r"\{\{([\w-]+)\}\}", formula, html))
+html = re.sub(r"\{\{icon:([\w-]+)\}\}", lambda m: icon(m[1]), html)
+html = re.sub(r"\{\{([\w-]+)\}\}", lambda m: formula(m[1]), html)
+(here / "index.html").write_text(html)

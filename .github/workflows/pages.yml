@@ -29,6 +29,7 @@ jobs:
         run: |
           mkdir _site
           cp -r site/index.html site/style.css site/*.js site/favicon.svg site/og.png site/fonts _site/
+          mkdir _site/icons && cp site/icons/LICENSE.md _site/icons/
           cp paper/letter.pdf paper/supplement.pdf _site/
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5

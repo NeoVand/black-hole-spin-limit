@@ -7,7 +7,9 @@ figures and references in the folder paper/, and copies of them elsewhere, for
 example on the web page.
 Copyright (c) 2026 Mostafa Mohsenvand. All rights reserved.
 
-The typeface in site/fonts/ has its own license, site/fonts/OFL.txt.
+The typeface in site/fonts/ has its own license, site/fonts/OFL.txt. The icons
+in site/icons/ are from Hugeicons and have their own license,
+site/icons/LICENSE.md.
 
 ------------------------------------------------------------------------------
 
