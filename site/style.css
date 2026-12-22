@@ -36,10 +36,11 @@ svg { overflow: visible; }
 .note { color: var(--quiet); font-size: .92rem; }
 
 /* top */
-.top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: clamp(.9rem, 2.4vw, 1.7rem); }
-.top nav { display: flex; gap: clamp(1rem, 2.4vw, 1.9rem); }
-.top a, .top button { display: inline-flex; align-items: center; gap: .45em; min-height: 2.4rem; font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: none; }
-.top a:hover span, .top button:hover span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.top { display: flex; justify-content: flex-end; padding-block: clamp(.7rem, 2vw, 1.4rem) 0; }
+.top nav { display: flex; gap: .5rem; margin-right: -.6rem; }
+.top a, .top button { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; font: inherit; color: var(--quiet); background: none; border: 0; padding: 0; cursor: pointer; }
+.top a:hover, .top button:hover { color: var(--ink); }
+.top .icon { width: 1.45rem; height: 1.45rem; }
 .top i { display: none; line-height: 0; }
 .top i.on { display: block; }
 
@@ -89,10 +90,9 @@ section { margin-top: var(--gap); }
 .law:has(.is-A:hover) .limit svg :is(use, rect):not(.A, .A *) { opacity: .28; }
 .law dl { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: clamp(1.2rem, 2.4vw, 2rem); }
 .law dl > div { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: .45rem; }
-.law dt { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .55rem .7rem; font-size: 1.1rem; line-height: 1.2; }
-.law dt .icon { width: 1.75rem; height: 1.75rem; }
-.law dt i { font-size: 1.7rem; line-height: 1; }
-.law dt b { grid-column: 1 / -1; font-weight: 400; white-space: nowrap; }
+.law dt { font-size: 1.1rem; line-height: 1.2; }
+.law dt i { display: block; font-size: 2rem; line-height: 1.1; margin-bottom: .5rem; }
+.law dt b { font-weight: 400; white-space: nowrap; }
 .law dd { font-size: .94rem; line-height: 1.45; text-wrap: pretty; }
 .law .note { margin-top: clamp(1.6rem, 3vw, 2.4rem); }
 
@@ -124,10 +124,9 @@ footer p + p { margin-top: .3rem; }
 @media (max-width: 1260px) {
   .row { grid-template-columns: minmax(0, 15rem) minmax(0, 36rem); column-gap: 2.5rem; }
   .law dl { grid-template-columns: minmax(0, 1fr); row-gap: 1.3rem; }
-  .law dl > div { grid-row: auto; grid-template-rows: none; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); column-gap: 1.5rem; align-items: start; }
-  .law dt { grid-template-columns: 1.75rem 1.9rem 1fr; font-size: 1.15rem; line-height: 1.75rem; }
-  .law dt b { grid-column: auto; }
-  .law dt i { justify-self: center; }
+  .law dl > div { grid-row: auto; grid-template-rows: none; grid-template-columns: minmax(0, 14.5rem) minmax(0, 1fr); column-gap: 1.5rem; align-items: baseline; }
+  .law dt { display: grid; grid-template-columns: 2.1rem 1fr; align-items: baseline; font-size: 1.15rem; }
+  .law dt i { font-size: 1.7rem; line-height: 1; margin: 0; }
   .law dd { font-size: 1rem; }
 }
 @media (max-width: 1000px) {
@@ -141,8 +140,6 @@ footer p + p { margin-top: .3rem; }
   .stage { height: min(68vw, 62svh); }
 }
 @media (max-width: 620px) {
-  .top span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .top .icon { width: 1.6rem; height: 1.6rem; }
   .stage { height: min(82vw, 60svh); }
   .limit { flex-direction: column; align-items: center; gap: .5em; font-size: 9.4cqw; }
   .law dl { row-gap: 1.6rem; }

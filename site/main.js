@@ -155,9 +155,9 @@ function start() {
 const button = $('#theme');
 const isNight = () => root.dataset.theme ? root.dataset.theme === 'night' : matchMedia('(prefers-color-scheme: dark)').matches;
 function themeWord() {
-  const night = isNight(); $('#theme-word').textContent = night ? 'Day' : 'Night';
+  const night = isNight();
   $('.to-day').classList.toggle('on', night); $('.to-night').classList.toggle('on', !night);
-  button.setAttribute('aria-label', night ? 'Switch to the day colors' : 'Switch to the night colors');
+  button.title = night ? 'Switch to the day colors' : 'Switch to the night colors'; button.setAttribute('aria-label', button.title);
 }
 button.addEventListener('click', () => { root.dataset.theme = isNight() ? 'day' : 'night'; try { localStorage.setItem('theme', root.dataset.theme); } catch {} themeWord(); dispatchEvent(new Event('themechange')); });
 themeWord();
