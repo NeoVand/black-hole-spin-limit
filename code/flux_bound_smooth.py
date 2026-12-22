@@ -1,19 +1,49 @@
-"""The flux bound is approached by smooth electrovacuum fields: z' = exp(i chi(x)) z0' with chi(-x) = pi - chi(x) smooth and constant for |x| > eps. |z'| is unchanged, rho = 0.
-Also: 8 pi J/A of Kerr is a/r_+, not a/M."""
+"""Smooth electrovacuum fields without charge and with a prescribed spin that approach the bound on the flux (Sec. S9).
+z' = exp(i chi) z0', chi = pi/2 + (pi/2 - arctan(a) + delta) S(x/eps) with S odd, smooth and equal to the sign for |x| > eps.
+The two numbers delta and a are determined by q = 0 and j = j*. Only x > 0 is integrated: z'(-x) = -conj(z'(x)).
+The program fails if the charge or the spin is not the required one."""
+import math
+import sys
+
 import numpy as np
-from scipy.optimize import brentq
-x=np.concatenate([np.linspace(-1,-.06,20001)[:-1],np.linspace(-.06,.06,120001),np.linspace(.06,1,20001)[1:]]); dx=np.diff(x)
-integ=lambda f:np.concatenate([[0],np.cumsum((f[1:]+f[:-1])/2*dx)])
-def step(y): # smooth from 0 (y<=-1) to 1 (y>=1), step(y)+step(-y)=1
-    e=lambda s:np.where(s>0,np.exp(-1/np.maximum(s,1e-12)),0); return e(1+y)/(e(1+y)+e(1-y))
-for a,b in((0.,0.),(.6,0.),(.8,-2.),(1.2,-5.)):
-    s=a*a; c0=(1-b-s*(1-b/3))/(1+s); dz=np.sqrt(c0)*(1+s)/(1-1j*a*x)**2; F=(1-x*x)/(1+s*x*x)*(1+s-b*s/3*(1-x*x)); w=a*F/(1+s*x*x)
-    for eps in(.05,.005):
-        fld=lambda al:np.exp(1j*(al+(np.pi-2*al)*step(x/eps)))*dz
-        al=brentq(lambda t:integ(fld(t))[-1].imag,np.arctan(a)-.3,np.arctan(a)+.3) if a else 0.
-        z1=fld(al) if a else np.exp(1j*np.pi*step(x/eps))*dz
-        if not a: z1=z1-0
-        z=integ(z1); q=z[-1]/2; z=z-q; av=lambda f:integ(f)[-1]/2; j=av(w+(z.conj()*z1).imag); p=2*av(x*abs(z1)**2); N=1-b/3+abs(q)**2; gap=1-b-abs(q)**2-(j*j+p*p)/N
-        print('a=%.1f Lambda R^2=%4.1f eps=%.3f: |charge| %.1e  P %.1e  flux^2/(pi A)/bound = %.5f'%(a,b,eps,abs(q),p/4,abs(z[np.argmin(abs(x))]+0)**2/gap))
-M=1.
-for a in(.3,.9): r=M+np.sqrt(M*M-a*a); print('Kerr a/M=%.1f: 8 pi J/A = %.6f, a/r_+ = %.6f, a/M = %.1f'%(a,8*np.pi*a*M/(4*np.pi*(r*r+a*a)),a/r,a/M))
+from scipy.optimize import root
+
+gx, gw = np.polynomial.legendre.leggauss(400)
+
+
+def S(u):                                                 # smooth, odd, S = 1 for u >= 1
+    e = lambda s: np.where(s > 0, np.exp(-1 / np.maximum(s, 1e-9)), 0.)
+    return (e(1 + u) - e(1 - u)) / (e(1 + u) + e(1 - u))
+
+
+def horizon(a, delta, b, eps):
+    """Charge, spin, asymmetry and |z(0)|^2, integrated from the definitions on [0, eps] and [eps, 1]."""
+    s, c0 = a * a, (1 - b - a * a * (1 - b / 3)) / (1 + a * a)
+    x = np.concatenate([eps * (gx + 1) / 2, eps + (1 - eps) * (gx + 1) / 2])
+    W = np.concatenate([eps * gw / 2, (1 - eps) * gw / 2])
+    dz = lambda t: np.exp(1j * (math.pi / 2 + (math.pi / 2 - math.atan(a) + delta) * S(t / eps))) * math.sqrt(c0) * (1 + s) / (1 - 1j * a * t) ** 2
+    I = (W * dz(x)).sum()                                 # z(1) - z(0)
+    q = 1j * I.imag                                       # z(1) = q = -z(-1)
+    # z(x) = q - integral from x to 1, with its own quadrature for every x
+    z = np.empty(len(x), complex)
+    for k, t in enumerate(x):
+        cuts = [t, eps, 1.] if t < eps else [t, 1.]
+        z[k] = q - sum(((v - u) / 2 * gw * dz(u + (v - u) * (gx + 1) / 2)).sum() for u, v in zip(cuts, cuts[1:]))
+    w = a * (1 - x * x) / (1 + s * x * x) ** 2 * (1 + s - b * s / 3 * (1 - x * x))
+    jem = (W * (z.conj() * dz(x)).imag).sum()             # Im(conj(z) z') is even, so the average is the integral over x > 0
+    return abs(q), (W * w).sum() + jem, abs(q - I) ** 2, I.imag
+
+
+worst = 0
+print('  Lambda R^2   spin j*    eps      a         delta       |q|      |j-j*|   flux^2/(pi A) / bound')
+for b, js in ((0., 0.), (0., .6), (-2., 4 / 3), (-5., 3.2), (.4, -13 / 30)):
+    for eps in (.05, .005, .0005):
+        N = 1 - b / 3
+        f = lambda y: (lambda h: [h[3], h[1] - js])(horizon(y[1], y[0], b, eps))
+        r = root(f, [0., js / N], tol=1e-13)
+        qq, j, z02, _ = horizon(r.x[1], r.x[0], b, eps)
+        worst = max(worst, qq, abs(j - js))
+        print('%10.2f %11.5f %7.4f %9.5f %11.2e %9.0e %9.0e   %.6f' % (b, js, eps, r.x[1], r.x[0], qq, abs(j - js), z02 / (1 - b - js * js / N)))
+print('largest error of charge or spin %.0e' % worst)
+if worst > 1e-10:
+    sys.exit('charge or spin not reached')

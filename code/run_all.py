@@ -9,8 +9,8 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = pathlib.Path(__file__).resolve().parent
-CHECKS = ["two_vectors", "asymmetry", "exact_solutions", "extreme_horizons", "flux_bound", "flux_bound_sharp", "flux_bound_smooth",
-          "equality_family_exact", "equality_family_stability", "equality_family_closed_form", "initial_data", "horizons_without_charge", "largest_asymmetry"]
+CHECKS = ["two_vectors", "asymmetry", "exact_solutions", "extreme_horizons", "flux_bound", "flux_bound_sharp", "flux_bound_smooth", "field_strength", "stability_needed", "spin_shares",
+          "equality_family_exact", "equality_family_stability", "equality_family_closed_form", "outside_unit_circle", "initial_data", "horizons_without_charge", "largest_asymmetry"]
 if "--figures" in sys.argv:
     CHECKS += ["make_figure_1", "make_figure_s1"]
 

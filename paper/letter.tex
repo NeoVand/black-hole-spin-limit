@@ -19,12 +19,12 @@
 \affiliation{Massachusetts Institute of Technology, Cambridge, Massachusetts 02139, USA}
 
 \begin{abstract}
-The area of a black hole limits its spin and charge. In anti--de Sitter space, where the cosmological constant is negative, this limit was only conjectured for rotating black holes. We prove it for stable axisymmetric horizons of spherical topology and any cosmological constant, if matter obeys the dominant energy condition. The proof is one use of the Cauchy-Schwarz inequality and gives more: The magnetic flux through half of an uncharged horizon is bounded and vanishes at the limit, even if the black hole changes with time.
+The area of a black hole limits its spin and charge. In anti--de Sitter space, where the cosmological constant is negative, this limit was only conjectured for rotating black holes. We prove it for stable axisymmetric horizons of spherical topology and any cosmological constant, if matter obeys the dominant energy condition. The proof is one use of the Cauchy-Schwarz inequality and gives more: The mean square of the electric and magnetic fields normal to a stable uncharged horizon is bounded and vanishes at the limit, even if the black hole changes with time.
 \end{abstract}
 
 \maketitle
 
-A black hole of a given size cannot spin arbitrarily fast. For the Kerr solution the limit is $|J|\le M^2$ in geometric units, where $J$ is the angular momentum and $M$ the mass. A black hole that interacts with its surroundings has no unique mass of its own, but the area $A$ of its horizon is well defined. In terms of the area, the limit is $8\pi|J|\le A$. Equality holds for the extreme black hole, whose temperature is zero. This inequality is not restricted to exact solutions. Dain and Reiris \cite{DainReiris2011} proved it for stable minimal surfaces in axisymmetric vacuum data, and Jaramillo, Reiris, and Dain \cite{JaramilloReirisDain2011} proved it for stable apparent horizons in the presence of matter. Electric and magnetic charges were included later \cite{GabachJaramillo2012,GabachJaramilloReiris2013}. The limit therefore also applies to axisymmetric black holes that change with time.
+A black hole of a given size cannot spin arbitrarily fast. For the Kerr solution the limit is $|J|\le M^2$ in geometric units, where $J$ is the angular momentum and $M$ the mass. A black hole that interacts with its surroundings has no unique mass of its own, but the area $A$ of its horizon is well defined. In terms of the area, the limit is $8\pi|J|\le A$. Equality holds for the extreme black hole, whose temperature is zero. Dain and Reiris \cite{DainReiris2011} proved this inequality for stable minimal surfaces in axisymmetric vacuum data, and Jaramillo, Reiris, and Dain \cite{JaramilloReirisDain2011} proved it for stable apparent horizons in the presence of matter. Electric and magnetic charges were included later \cite{GabachJaramillo2012,GabachJaramilloReiris2013}. 
 
 A cosmological constant $\Lambda$ changes the limit. For $\Lambda>0$ the corresponding theorems have been proved \cite{GCRS2015,BrydenKhuri2017}. Black holes with $\Lambda<0$ exist in \AdS\ space. They are of particular interest because they describe thermal states of a quantum field theory in one dimension less \cite{Maldacena1999,CaldarelliCognolaKlemm2000}. Some of them exceed the limit $8\pi|J|\le A$ \cite{BoothFairhurst2008}. Hennig \cite{Hennig2014} derived the corresponding inequality for the Kerr-Newman--\AdS\ solutions and conjectured that it holds for arbitrary black holes. The method used for $\Lambda\ge0$ does not seem to apply to this case, because it requires the minimum of a functional that appears to be unbounded from below \cite{GCRS2015}. A review of the subject lists the case $\Lambda<0$ among the open problems and concludes: ``This problem is far from solved and new techniques must be implemented'' \cite{LivingRev2018}.
 
@@ -46,21 +46,31 @@ holds for every charge. For $\Lambda\le0$ it is reached by the extreme black hol
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.96\columnwidth]{figure_1.pdf}
-\caption{The limit \eqref{eq:main} for three values of $\Lambda R^2=\Lambda A/4\pi$. Horizons lie on or below the arc of a circle that belongs to their value of $\Lambda R^2$.  Dots: exact Kerr-Newman--\AdS\ black holes with $\Lambda R^2=-3$ and randomly chosen parameters, for which $\Pc=0$. Open circles: horizons with $\Pc\ne0$ that reach the limit (Appendix~D).}\label{fig:circles}
+\includegraphics[width=0.9\columnwidth]{figure_1.pdf}
+\caption{The limit \eqref{eq:main} for three values of $\Lambda R^2=\Lambda A/4\pi$. Horizons lie on or below the arc for their value of $\Lambda R^2$.  Dots: exact Kerr-Newman--\AdS\ black holes with $\Lambda R^2=-3$ and randomly chosen parameters, for which $\Pc=0$. Open circles: horizons with $\Pc\ne0$ that reach the limit (Appendix~C). The figure was drawn with a program by Claude Opus 5.6.}\label{fig:circles}
 \end{figure}
 
 For the \KN\ black holes with positive mass parameter, $\Pc=0$, and Eq.~\eqref{eq:main} is the condition that the temperature is not negative \cite{CaldarelliCognolaKlemm2000,GCRS2015,Hennig2014}. The theorem extends this condition to black holes that are not stationary and have no temperature. For $\Lambda<0$ it implies that the extreme black hole has the smallest horizon area for given $J$ and $\Qc$ that are not both zero. In terms of the entropy $S_{\rm H}=A/4G$ and the radius $L$ of \AdS\ space, defined by $\Lambda=-3/L^2$, Eq.~\eqref{eq:any} reads
 \begin{equation}
 |J|\le\frac{S_{\rm H}}{2\pi}\Bigl(1+\frac{2GS_{\rm H}}{\pi L^2}\Bigr)
 \end{equation}
-with $\hbar=k_B=1$ and Newton's constant $G$ restored. For stationary black holes $S_{\rm H}$ is the thermodynamic entropy. For marginally trapped surfaces that satisfy certain additional conditions, it has been identified with a coarse-grained entropy of the dual field theory \cite{EngelhardtWall2019}.
+with $\hbar=k_B=1$ and Newton's constant $G$ restored.  
 
-\emph{Expulsion of fields.}---In vacuum, the axisymmetric magnetic flux through half of an uncharged stationary horizon vanishes when the black hole becomes extreme. King, Lasota, and Kundt \cite{KingLasotaKundt1975} found this Meissner effect in Wald's solution for weak fields \cite{Wald1974}. It has been proved for extreme horizons through which no matter falls \cite{BicakHejda2015,GurlebeckScholtz2017,GurlebeckScholtz2018}. Our proof bounds the flux before the limit is reached, and it does not assume that the horizon is isolated. Let $\Phi_E$ and $\Phi_B$ be the electric and magnetic fluxes through the half $x>0$ of the horizon. If the horizon carries no charge, they satisfy
-\begin{equation}\label{eq:flux}
-\frac{\Phi_E^2+\Phi_B^2}{\pi A}\le1-\frac{\Lambda A}{4\pi}-\frac{(8\pi J/A)^2+(4\Pc)^2}{1-\Lambda A/12\pi} .
+\emph{Expulsion of fields.}---In vacuum, the axisymmetric magnetic flux through half of an uncharged stationary horizon vanishes when the black hole becomes extreme. King, Lasota, and Kundt \cite{KingLasotaKundt1975} found this Meissner effect in Wald's solution for weak fields \cite{Wald1974}. It has been proved for extreme horizons through which no matter falls \cite{BicakHejda2015,GurlebeckScholtz2017,GurlebeckScholtz2018}, and in an exact solution the fluxes are proportional to the temperature \cite{Albalahi2026}. Our proof bounds the fields before the limit is reached, and it does not assume that the horizon is isolated. Let $\Phi_E$ and $\Phi_B$ be the electric and magnetic fluxes through the half $x>0$ of the horizon, counted with their sign, and let
+\begin{equation}\label{eq:D0}
+D_0=1-\frac{\Lambda A}{4\pi}-\frac{(8\pi J/A)^2}{N_0},\qquad N_0=1-\frac{\Lambda A}{12\pi} .
 \end{equation}
-For $\Lambda=0$ the right-hand side is $1-(8\pi J/A)^2-(4\Pc)^2$. The numerical factor in Eq.~\eqref{eq:flux} is the best possible for $\Pc=0$ (Appendix~D). The flux through an uncharged horizon must therefore vanish when the spin approaches its limit, and an uncharged horizon that is threaded by flux cannot reach the limit. This also holds for a horizon that changes with time and is surrounded by plasma. Weak fields in a conducting plasma were found not to be expelled even from a maximally rotating black hole \cite{KomissarovMcKinney2007}. This does not contradict Eq.~\eqref{eq:flux}. The calculation neglects the effect of the field on the horizon, which keeps $8\pi|J|/A$ below its limit by at least about $\Phi_B^2/2\pi A$. We know of no earlier bound of this kind in four dimensions; for five dimensions see Ref.~\cite{Yazadjiev2013}.
+The largest spin that Eq.~\eqref{eq:main} allows for an uncharged horizon is reached for $\Pc=0$ and $D_0=0$. If $Q_E=Q_B=0$, the fluxes satisfy
+\begin{equation}\label{eq:flux}
+\frac{\Phi_E^2+\Phi_B^2}{\pi A}\le D_0-\frac{(4\Pc)^2}{N_0} .
+\end{equation}
+For $\Pc=0$ the numerical factor is the best possible for every spin (see the Supplemental Material \cite{SM}). An uncharged horizon that is threaded by flux can therefore not reach the limit \eqref{eq:main}. For $\Lambda=0$ its spin satisfies $8\pi|J|/A\le1-\Phi_B^2/2\pi A$.
+
+A flux can also vanish because fields of opposite sign cancel. At the largest spin this is excluded, because for $Q_E=Q_B=0$
+\begin{equation}\label{eq:strength}
+\frac1{4\pi}\int_S(E_\nu^2+B_\nu^2)\,\dd A\le\Bigl(1+\frac{16|J|}{N_0A}\Bigr)^{\!2}D_0 .
+\end{equation}
+When $D_0$ tends to zero, the normal fields therefore vanish on the whole horizon in the mean square. The horizon must be stable, as defined below. The horizon in Ref.~\cite{Albalahi2026} is not stable if the external field is strong, and it can then violate Eq.~\eqref{eq:strength} \cite{SM}. The bounds also hold for an uncharged horizon that changes with time and is surrounded by plasma. Weak fields in a conducting plasma were found not to be expelled even from a maximally rotating black hole \cite{KomissarovMcKinney2007}. This does not contradict our result, because the calculation uses the geometry of the Kerr black hole and neglects the effect of the field on it.  We know of no earlier bounds of this kind in four dimensions; for five dimensions see Ref.~\cite{Yazadjiev2013}.
 
 \emph{Stable horizons.}---The event horizon of a black hole that changes with time can be located only if the entire future is known. We therefore use surfaces that can be identified at a given time. Let $S$ be a closed surface with the topology of a sphere in a spacelike hypersurface, that is, in space at one instant. $S$ is a marginally outer trapped surface if light rays that are emitted outward and perpendicular to $S$ neither converge nor diverge, that is, if their expansion $\theta$ vanishes. We call $S$ stable if it can be moved outward, by a distance $\psi>0$ that may vary over $S$, without $\theta$ becoming negative to first order. The outermost surface of this kind, the apparent horizon, is stable \cite{AMS2005,AMS2008,AnderssonMetzger2009}. In this Letter ``horizon'' means a stable surface of this kind.
 
@@ -82,7 +92,7 @@ Let $\av{\cdot}$ be the average over $S$, which for functions of $x$ is $\frac12
 \begin{equation}\label{eq:j}
 j=\av{w+\im(\bar zz')},\qquad 2\Pc=\av{x|z'|^2} .
 \end{equation}
-Appendix~B contains the definitions of $J$ and of the charges, and the convention for the case that both kinds of charge are present.
+The definitions of $J$ and of the charges are given in Appendix~B.
 
 In Appendix~A we show that the stability of $S$ implies the following. There are a smooth vector field $V$ tangential to $S$ and a function $\rho\ge0$ on $S$ such that
 \begin{equation}\label{eq:stab}
@@ -94,7 +104,7 @@ and such that the average of $V\cdot\eta$ over each circle around the axis is $w
 \begin{equation}\label{eq:geom}
 R^2\av K=1,\;\; R^2\av{xK}=0,\;\; R^2\av{|Dx|^2+x^2K}=1 .
 \end{equation}
-Only linear functions of $x$ have this property. For any other test function $f(x)$, the term $-\av{Fff''}$ remains. With $\av x=0$, $\av{x^2}=\frac13$, and an integration by parts of $\mathrm{div}V$, the three averages are
+ With $\av x=0$, $\av{x^2}=\frac13$, and an integration by parts of $\mathrm{div}V$, the three averages are
 \begin{gather}
 \av{R^2|V|^2+|z'|^2+\rho}=1-b ,\label{eq:a0}\\
 \av{R^2(V\!\cdot\!Dx-x|V|^2)}=\av{x|z'|^2+x\rho} ,\label{eq:a1}\\
@@ -116,7 +126,7 @@ Since $z(\pm1)=\pm q$, we have $\av{z'}=q$, $\av{(xz)'}=0$, and $\av{|(xz)'|^2}=
 \begin{equation}\label{eq:norms}
 \av{|\bm\alpha|^2}=1-b-c,\qquad \av{|\bm\beta|^2}=1-\tfrac13b+c .
 \end{equation}
-The charge is subtracted from one norm and added to the other. The scalar product of the two vectors is
+The scalar product of the two vectors is
 \begin{equation}\label{eq:product}
 \av{\bar{\bm\alpha}\cdot\bm\beta}=4\Pc-ij .
 \end{equation}
@@ -134,34 +144,41 @@ The earlier proofs use a test function that contains the unknown metric of the h
 \begin{equation}
 \mu=\frac{4\Pc+ij}N,\qquad N=1-\tfrac13b+c .
 \end{equation}
-The difference between the two sides of Eq.~\eqref{eq:final} is then given by
-\begin{equation}
+The difference between the two sides of Eq.~\eqref{eq:final}, divided by $N$, is
+\begin{equation}\label{eq:gap}
 \av{|\bm\alpha-\mu\bm\beta|^2}=1-b-c-\frac{j^2+(4\Pc)^2}N .
 \end{equation}
-The second component of $\bm\alpha-\mu\bm\beta$ is $g'$ with $g=(1-\mu x)z-q(x-\mu)$. Since $g$ vanishes at both poles, the Cauchy-Schwarz inequality for $g'$ on the two sides of a point $x_0$ gives $|g(x_0)|^2\le(1-x_0^2)\av{|g'|^2}$. The fluxes through the polar cap $x>x_0$ are $\Phi_E+i\Phi_B=2\pi R\,[q-z(x_0)]$. For $q=x_0=0$ this proves Eq.~\eqref{eq:flux}. In general it bounds the difference between $z$ and the potential in Eq.~\eqref{eq:wz}, for every cap and every charge.
+The second component of $\bm\alpha-\mu\bm\beta$ is $g'$ with $g=(1-\mu x)z-q(x-\mu)$. Since $g$ vanishes at both poles, the Cauchy-Schwarz inequality for $g'$ on the two sides of a point $x_0$ gives $|g(x_0)|^2\le(1-x_0^2)\av{|g'|^2}$. The fluxes through the polar cap $x>x_0$ are $\Phi_E+i\Phi_B=2\pi R\,[q-z(x_0)]$. For $q=x_0=0$ this proves Eq.~\eqref{eq:flux}. With $ia=ij/N$ in place of $\mu$, the same argument gives
+\begin{equation}\label{eq:caps}
+\Bigl|z-q\,\frac{x-ia}{1-iax}\Bigr|^2\le\frac{1-x^2}{1+a^2x^2}\Bigl(1-b-c-\frac{j^2}N\Bigr)
+\end{equation}
+for every polar cap and every charge, and it leads to Eq.~\eqref{eq:strength} \cite{SM}.
+
 If equality holds in Eq.~\eqref{eq:final}, then $\bm\alpha=\mu\bm\beta$, and the three components give $\rho=0$ and
 \begin{equation}\label{eq:wz}
 y=\frac{\mu F}{1+\mu x},\qquad z=q\,\frac{x-\mu}{1-\mu x} .
 \end{equation}
 The denominators have no zeros between or at the poles, because $V$ is smooth. Equation~\eqref{eq:stab} then becomes a linear differential equation for $F$. Its solution must satisfy the four conditions at the poles in Eq.~\eqref{eq:metric}, two more than such an equation needs.
 
-If Hennig's inequality, Eq.~\eqref{eq:main} without $\Pc$, is an equality, then $\Pc=0$, and $\mu$ is imaginary. In Appendix~C we solve the equation for $F$ in this case. The metric of the horizon, its rotation, and the normal components of the electric and magnetic fields are those of an extreme \KN\ black hole. For $\Lambda\ge0$ this was included in the earlier theorems \cite{DainReiris2011,JaramilloReirisDain2011,GabachJaramilloReiris2013,GCRS2015,BrydenKhuri2017}. The uniqueness of the geometry of extreme horizons is also known from their field equations, for near-horizon geometries \cite{KunduriLucietti2009b}, for horizons in spacetimes that need not be stationary \cite{LewandowskiPawlowski2003,BukLewandowski2021}, and without axisymmetry \cite{CollingKatonaLucietti2025}. Here it is not assumed that the horizon is extreme. It follows from the values of $A$, $J$, and $\Qc$.
+If Hennig's inequality, Eq.~\eqref{eq:main} without $\Pc$, is an equality, then $\Pc=0$, and $\mu$ is imaginary. The equation for $F$ then has one solution \cite{SM}. The metric of the horizon, its rotation, and the normal components of the electric and magnetic fields are those of an extreme \KN\ black hole. Its horizon is stable, so the limit is sharp. For $\Lambda\ge0$ this was included in the earlier theorems \cite{DainReiris2011,JaramilloReirisDain2011,GabachJaramilloReiris2013,GCRS2015,BrydenKhuri2017}. The geometry of extreme horizons is also known to be unique from their field equations, for near-horizon geometries \cite{KunduriLucietti2009b}, for horizons in spacetimes that need not be stationary \cite{LewandowskiPawlowski2003,BukLewandowski2021}, and without axisymmetry \cite{CollingKatonaLucietti2025}. Here it is not assumed that the horizon is extreme. It follows from the values of $A$, $J$, and $\Qc$. 
 
-Equality with $\Pc\ne0$ is also possible (Appendix~D). For $J=0$ it is reached for every real $\mu$ with $0<\mu<1$ if
+Equality with $\Pc\ne0$ is also possible (Appendix~C). For $J=0$ it is reached for every real $\mu$ with $0<\mu<1$ if
 \begin{equation}\label{eq:family}
 \frac{\Lambda A}{4\pi}=\frac{4\pi\Qc^2}A=\frac{3(1-\mu^2)}{2(3+\mu^2)},\qquad \Pc=\frac\mu{3+\mu^2} .
 \end{equation}
-The factor $4$ in Eq.~\eqref{eq:main} can therefore not be replaced by a larger number. These horizons exist in spacetimes that contain only the electromagnetic field and the same cosmological constant. In contrast to the case $\Pc=0$, they are not horizons of extreme \KN\ black holes. For $\Lambda=0$ a horizon that reaches the limit with $\Pc\ne0$ must rotate and be charged. The ratio of its charge and spin always has the same value, $\Qc^2/2|J|=0.660$.
+The factor $4$ in Eq.~\eqref{eq:main} can therefore not be replaced by a larger number. In contrast to the case $\Pc=0$, these are not horizons of extreme \KN\ black holes. They exist in spacetimes that contain only the electromagnetic field and the same cosmological constant, inside infinitely long throats like that of the extreme Kerr black hole \cite{Dain2010throat}. It is an open question whether they also occur as outermost horizons of black holes with an exterior.
 
-\emph{Discussion.}---The result is stronger if the horizon is strictly stable. Let $\lambda\ge0$ be the principal eigenvalue of the stability operator defined in Appendix~A. Then $\rho\ge\lambda R^2$, and Eq.~\eqref{eq:main} holds with $\Lambda$ replaced by $\Lambda+\lambda$, as Simon \cite{Simon2012} found for $b+c\le1$. A horizon near the limit is therefore about to lose its stability.
+For $\Lambda=0$ a horizon that reaches the limit with $\Pc\ne0$ must rotate and be charged, and the ratio $\Qc^2/2|J|\simeq0.66007$ is always the same. This number has a simple meaning. Let $j=j_{\rm G}+j_{\rm EM}$, where the two parts come from the rotation $w$ and from the field. The second component contributes $2\Pc-ij_{\rm EM}$ to Eq.~\eqref{eq:product}, and the other two contribute $2\Pc-ij_{\rm G}$. If $\bm\alpha=\mu\bm\beta$, each contribution is a real number times $\bar\mu$. For $\Pc\ne0$ the two numbers are equal because the real parts are, and therefore $j_{\rm G}=j_{\rm EM}$: Half of the angular momentum of the horizon is electromagnetic. This holds for every $\Lambda$. For $\Lambda=0$, $0.66007$ is the ratio at which the extreme Kerr-Newman black hole has the same property.
 
-We have assumed that the horizon is axisymmetric, which is necessary for the definition of $J$, and that it has the topology of a sphere. For $\Lambda<0$ horizons of other topologies exist, and only the inequality between area and charge is known for them \cite{Simon2012}.  The largest possible spin for given area, charge, and polar asymmetry is not known in general.  
+\emph{Discussion.}---The result is stronger if the horizon is strictly stable. Let $\lambda\ge0$ be the principal eigenvalue of the stability operator defined in Appendix~A. Then $\rho\ge\lambda R^2$, and Eq.~\eqref{eq:main} holds with $\Lambda$ replaced by $\Lambda+\lambda$, as Simon \cite{Simon2012} found for $b+c\le1$. The third component of $\bm\alpha-\mu\bm\beta$ is $\sqrt\rho\,(1+\mu x)$, so that $\lambda R^2$ is not larger than the average in Eq.~\eqref{eq:gap}. Near the limit $\lambda$ is therefore close to zero.
+
+We have assumed that the horizon is axisymmetric, which is necessary for the definition of $J$, and that it has the topology of a sphere. For $\Lambda<0$ horizons of other topologies exist, and only the inequality between area and charge is known for them \cite{Simon2012}.  The largest spin for given area, charge, and polar asymmetry is not known in general.  
 
 \emph{Data availability.}---The programs that check the formulas are openly available at \url{https://github.com/NeoVand/black-hole-spin-limit}.
 
-\emph{Conflicts of interest.}---The author declares no conflicts of interest.
+\emph{Conflicts of interest.}---The author declares none.
 
-\emph{AI Use Disclosure.}---Claude Fable 5.2 (Anthropic) found an earlier, different proof of Eq.~\eqref{eq:main} without the term $\Pc$ while it worked under the author's direction. The author found the proof given here, the term $\Pc$, and the results of Appendix~D on horizons with $\Pc\ne0$. GPT-6.3 Astra (OpenAI) was used to check the author's work on Appendix~D. Claude Opus 5.6 (Anthropic) checked the proofs, put them in the form used here, found the first examples of such horizons and their initial data, derived Eq.~\eqref{eq:flux} and the example that shows that it is the best possible, searched the literature, wrote the programs and the figures, and drafted the text. The author has verified all results and takes responsibility for the content.
+\emph{AI Use Disclosure.}---Claude Fable 5.2 (Anthropic) found an earlier, different proof of Eq.~\eqref{eq:main} without the term $\Pc$ while it worked under the author's direction. The author found the proof given here, the term $\Pc$, and the results of Appendix~C on horizons with $\Pc\ne0$. GPT-6.3 Astra (OpenAI) helped with these proofs and checked them. Claude Opus 5.6 (Anthropic) checked the proofs, put them in the form used here, found the first examples of such horizons and their initial data, derived Eq.~\eqref{eq:flux} and an example that shows that it is the best possible, searched the literature, wrote the programs and the figures, and drafted the text. A review of the manuscript by GPT-6.3 Astra contributed Eqs.~\eqref{eq:strength}, \eqref{eq:caps}, and \eqref{eq:shares}, the equality of the two parts of the angular momentum, and, in the Supplemental Material, the smooth fields with prescribed spin and the example with $|\mu|>1$. The author has verified all results and takes responsibility for the content.
 
 \bibliography{references}
 
@@ -185,27 +202,20 @@ Let $\psi$ be the positive eigenfunction. Dividing Eq.~\eqref{eq:op} by $\psi$ g
 \begin{equation}
 V=D\ln\psi-X,\;\; \rho=R^2(U+\lambda)-b-|z'|^2\ge\lambda R^2 .
 \end{equation}
-Since $V\cdot\eta=\partial_\varphi\ln\psi+w$ and the integral of $\partial_\varphi\ln\psi$ over a circle vanishes, the average of $V\cdot\eta$ over each circle is $w$. The function $\psi$ need not be axisymmetric, although it is if the hypersurface and $k$ are \cite{GallowayMendes2025}.
+Since $V\cdot\eta=\partial_\varphi\ln\psi+w$ and the integral of $\partial_\varphi\ln\psi$ over a circle vanishes, the average of $V\cdot\eta$ over each circle is $w$. The function $\psi$ need not be axisymmetric.
 
-It is also sufficient that $S$ is stable if it is moved along the null direction $\frac12(\nu-n)$ instead of $\nu$, which is a weaker condition \cite{JaramilloReirisDain2011,GCRS2015}. In this case $U=\Lambda+4\pi T(n+\nu,n-\nu)$, and the argument is the same.
-The results also hold for stable minimal surfaces in a hypersurface with $\mathrm{tr}\,k=0$, the case considered in Ref.~\cite{DainReiris2011} (see the Supplemental Material \cite{SM}).
+The same proof applies if $S$ is stable under motions along the null direction $\frac12(\nu-n)$, which is a weaker condition \cite{JaramilloReirisDain2011,GCRS2015}, and to stable minimal surfaces in a hypersurface with $\mathrm{tr}\,k=0$ \cite{DainReiris2011,SM}.
 
-\emph{Appendix B: Charge and angular momentum.}---The charges are $Q_E=\frac1{4\pi}\int E_\nu\,\dd A$ and $Q_B=\frac1{4\pi}\int B_\nu\,\dd A$. With Eq.~\eqref{eq:z} this gives $z(1)-z(-1)=2q$. The gravitational part of the angular momentum is $J_{\rm G}=\frac1{8\pi}\int w\,\dd A$, and the electromagnetic part is $J_{\rm EM}=\frac1{8\pi}\int\im(\bar zz')\,\dd A$. If only electric charge is present, $J_{\rm EM}=\frac1{4\pi}\int E_\nu A_\varphi\,\dd A$, where the component $A_\varphi$ of the vector potential vanishes at both poles. If both charges are present, the additive constants matter. The choice $z(1)=-z(-1)$ is that of Ref.~\cite{GabachJaramilloReiris2013}.  For the \KN\ solutions with mass parameter $m$ and rotation parameter $a_0$, Eq.~\eqref{eq:j} gives $J=a_0m/\Xi^2$ with $\Xi=1+\Lambda a_0^2/3$. The proof remains valid if $z$ is replaced by $\bar z$, which changes the sign of $J_{\rm EM}$. Equation~\eqref{eq:main} therefore holds even with $|J_{\rm G}|+|J_{\rm EM}|$ in place of $|J|$.
-
-\emph{Appendix C: Extreme black holes.}---Let $\Pc=0$ and $\mu=ia$ with $a=j/(1-\frac13b+c)$, and let $h=1+a^2x^2$. Equation~\eqref{eq:wz} gives $R^2V\cdot Dx=a^2xF/h$, $w=aF/h$, and $|z'|^2=c(1+a^2)^2/h^2$. In terms of $Y=hF$, Eq.~\eqref{eq:stab} is
-\begin{equation}
-\tfrac12hY''-a^2xY'+a^2Y+c(1+a^2)^2+bh^2=0 .
+\emph{Appendix B: Charge and angular momentum.}---The charges are $Q_E=\frac1{4\pi}\int E_\nu\,\dd A$ and $Q_B=\frac1{4\pi}\int B_\nu\,\dd A$. With Eq.~\eqref{eq:z} this gives $z(1)-z(-1)=2q$. The gravitational part of the angular momentum is $J_{\rm G}=\frac1{8\pi}\int w\,\dd A$, and the electromagnetic part is $J_{\rm EM}=\frac1{8\pi}\int\im(\bar zz')\,\dd A$. If only electric charge is present, $J_{\rm EM}=\frac1{4\pi}\int E_\nu A_\varphi\,\dd A$, where the component $A_\varphi$ of the vector potential vanishes at both poles. If both charges are present, the additive constants matter. The choice $z(1)=-z(-1)$ is that of Ref.~\cite{GabachJaramilloReiris2013}.  For the \KN\ solutions with mass parameter $m$ and rotation parameter $a_0$, Eq.~\eqref{eq:j} gives $J=a_0m/\Xi^2$ with $\Xi=1+\Lambda a_0^2/3$. If the Cauchy-Schwarz inequality is applied to the electromagnetic components of $\bm\alpha$ and $\bm\beta$ and to the other components separately, the result is
+\begin{equation}\label{eq:shares}
+\sqrt{j_{\rm G}^2+4\Pc^2}+\sqrt{j_{\rm EM}^2+4\Pc^2}\le\sqrt{(1-b-c)\,N} .
 \end{equation}
-If this equation is differentiated once, the terms with $Y''$ and $Y'$ cancel, and the result is $Y'''=-8a^2b\,x$. With $Y(\pm1)=0$ and $Y'(1)=-2(1+a^2)$ it follows that
-\begin{equation}
-F=\frac{1-x^2}{1+a^2x^2}\Bigl[1+a^2-\tfrac13a^2b\,(1-x^2)\Bigr] .
-\end{equation}
-The undifferentiated equation is satisfied because equality in Eq.~\eqref{eq:final} means $a^2=(1-b-c)/(1-\frac13b+c)$. This is the horizon of the extreme \KN\ black hole whose rotation parameter is $a_0=ar_+$, where $r_+$ is its radius (see the Supplemental Material \cite{SM} for the other parameters). This horizon is stable with $\lambda=0$, so the limit is sharp. 
+This is at least as strong as Eq.~\eqref{eq:final}, which therefore holds even with $|j_{\rm G}|+|j_{\rm EM}|$ in place of $|j|$.
 
-\emph{Appendix D: Equality with polar asymmetry.}---The proofs of the following statements are given in the Supplemental Material \cite{SM}. For every complex $\mu$ with $|\mu|<1$ and $\re\,\mu\ne0$ there is, up to its size and the phase of $q$, exactly one horizon that reaches the limit. Its $b$, $c$, $j$, and $\Pc$ are elementary functions of $\mu$, given by Eq.~\eqref{eq:family} for real $\mu$. The values of $\Lambda$ can be negative, zero, or positive (Fig.~\ref{fig:circles}). For $\Lambda\ne0$ we found further horizons with $|\mu|\ge1$ numerically.  For $\Lambda=0$ the ratio $\kappa=\Qc^2/2|J|$ is the solution $0.66007$ of $2\kappa[(1+\kappa^2)\arctan(1/\kappa)-\kappa]=1$, and the spin and the polar asymmetry lie on the ellipse $(1+\kappa^2)(8\pi J/A)^2+(4\Pc)^2=1$. For $\Lambda=0$ one always has $|\Pc|<\frac14$. This bound cannot be improved even for horizons without charge and spin: Every value $|\Pc|<\frac14$ occurs for $\Lambda=J=Q_E=Q_B=0$. If $|\Pc|$ approaches $\frac14$ for $\Lambda=0$, the normal fields concentrate at one pole.
+ 
 
-All these horizons occur in initial data for the Einstein-Maxwell equations on the product of a line and a sphere, which generalize the throat of the extreme Kerr black hole \cite{Dain2010throat}. By the local existence theorem \cite{Rendall2005} the data determine a spacetime. They describe an infinitely long throat and not an isolated black hole.
+\emph{Appendix C: Equality with polar asymmetry.}---The following statements are proved in the Supplemental Material \cite{SM}. For every complex $\mu$ with $|\mu|<1$ and $\re\,\mu\ne0$ there is, up to its size and the phase of $q$, exactly one metric of $S$ with functions $w$ and $z$ that reaches the limit. The values of $b$, $c$, $j$, and $\Pc$ are elementary functions of $\mu$. All signs of $\Lambda$ occur (Fig.~\ref{fig:circles}). For $\Lambda<0$ there are also horizons with $|\mu|>1$, for example for $\mu=\frac12+i$.  For $\Lambda=0$ the spin and the polar asymmetry lie on the ellipse $(1+\kappa^2)(8\pi J/A)^2+(4\Pc)^2=1$ with $\kappa\simeq0.66007$, and one always has $|\Pc|<\frac14$. Every such value occurs even for $J=Q_E=Q_B=0$. 
 
-The bound \eqref{eq:flux} is approached by smooth fields if $E_\nu+iB_\nu$ of an extreme horizon is multiplied by a phase that is constant except near $x=0$ and makes the charge vanish.
+
 
 \end{document}

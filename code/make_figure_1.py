@@ -34,7 +34,7 @@ def black_holes(b, n, rng):
 
 
 def pulled(be, al):
-    """Appendix D: Lambda R^2, charge, spin and asymmetry of the horizon with mu = be + i al."""
+    """Appendix C: Lambda R^2, charge, spin and asymmetry of the horizon with mu = be + i al."""
     g = be + 1j * al
     G, dG = lambda x: (g / (1 + g * x)).real, lambda x: -(g * g / (1 + g * x) ** 2).real
     m2, src = lambda x: abs(g / (1 + g * x)) ** 2, lambda x: abs(1 - g * g) ** 2 / abs(1 - g * x) ** 4
@@ -65,7 +65,7 @@ for b, (col, _, _) in styles.items():
         assert abs(y * y - (1 - b - c) * (1 - b / 3 + c)) < 1e-7 and c > 0
         print("Lambda R^2 = %5.2f  charge %.4f  spin %.4f  asymmetry %.4f" % (b, c, j, p))
         ax.plot(c, y, "o", ms=4, mfc=mf.PAGE, mec=col, mew=1.0, zorder=6)
-for b, x, y, s in ((-3, 2.72, 2.72, r"$\Lambda R^2=-3$"), (-1.5, 1.72, 1.72, r"$-1.5$"), (0, 0.80, 0.80, r"$0$")):
+for b, x, y, s in ((-3, 2.72, 2.72, r"$\Lambda R^2=-3$"), (-1.5, 2.48, 0.88, r"$-1.5$"), (0, 0.70, 0.83, r"$0$")):
     ax.text(x, y, s, color=styles[b][0], fontsize=7.5, ha="left", va="bottom")
 ax.set(xlim=(0, 4.15), ylim=(0, 3.3), xlabel=r"charge, $4\pi\mathcal{Q}^2/A$", ylabel=r"spin and asymmetry, $[(8\pi J/A)^2+(4\mathcal{P})^2]^{1/2}$")
 ax.set_aspect("equal")

@@ -9,7 +9,7 @@ if [ "$1" = "review" ]; then
   mkdir -p ../review
   OPT='aps,prl,onecolumn,notitlepage,nofootinbib,floatfix,superscriptaddress,linenumbers,12pt'
   # Letter: one column, large type, line numbers
-  sed -e "s/^\\\\documentclass\[[^]]*\]/\\\\documentclass[$OPT]/" -e 's/width=0.96\\columnwidth/width=0.62\\columnwidth/' \
+  sed -e "s/^\\\\documentclass\[[^]]*\]/\\\\documentclass[$OPT]/" -e 's/width=0.9\\columnwidth/width=0.62\\columnwidth/' \
       -e 's/^\\begin{document}/\\renewcommand{\\baselinestretch}{1.45}\\begin{document}/' -e '/^\\twocolumngrid/d' -e '/^\\onecolumngrid/d' letter.tex > review_letter.tex
   tex review_letter.tex
   NEXT=$(($(pdfinfo review_letter.pdf | awk '/^Pages/{print $2}') + 1))
