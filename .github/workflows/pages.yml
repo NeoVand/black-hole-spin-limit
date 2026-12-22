@@ -1,0 +1,36 @@
+name: Web page
+
+on:
+  push:
+    branches: [main]
+    paths: [site/**, paper/letter.pdf, paper/supplement.pdf, .github/workflows/pages.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check every horizon in the picture against the inequality
+        run: node site/check_cloud.mjs
+      - name: Collect the page and the papers
+        run: |
+          mkdir _site
+          cp -r site/index.html site/style.css site/*.js site/favicon.svg site/og.png site/fonts _site/
+          cp paper/letter.pdf paper/supplement.pdf _site/
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+      - id: deploy
+        uses: actions/deploy-pages@v5

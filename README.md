@@ -12,6 +12,8 @@ $$
 
 The Letter also bounds the electric and magnetic fields normal to an uncharged horizon.
 
+**Web page:** https://neovand.github.io/black-hole-spin-limit/
+
 ## Contents
 
 | | |
@@ -20,6 +22,7 @@ The Letter also bounds the electric and magnetic fields normal to an uncharged h
 | `paper/supplement.tex` | the Supplemental Material |
 | `code/` | the checks and the programs that draw the figures |
 | `code/output.txt` | the output of all checks |
+| `site/` | the web page; `make_cloud.mjs` computes the horizons in its picture, `check_cloud.mjs` checks them, `build.py` assembles `index.html` |
 
 ## Run the checks
 
