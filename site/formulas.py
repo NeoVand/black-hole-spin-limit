@@ -16,6 +16,7 @@ FORMULAS = {
     "beta": r"\langle|\boldsymbol\beta|^2\rangle=1-\tfrac13\b+\c",
     "product": r"\langle\bar{\boldsymbol\alpha}\cdot\boldsymbol\beta\rangle=4\P-i\j",
     "is-b": r"\b=\L\A/4\pi", "is-c": r"\c=4\pi\Q^2\!/\A", "is-j": r"\j=8\pi\J/\A",
+    "share": r"1-(8\pi\J/\A)^2",
     "ratio": r"\Q^2\!/2|\J|",
 }
 PREAMBLE = r"""\documentclass[12pt]{article}\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,xcolor}\pagestyle{empty}

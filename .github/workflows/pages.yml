@@ -25,10 +25,12 @@ jobs:
       - uses: actions/checkout@v7
       - name: Check every horizon in the picture against the inequality
         run: node site/check_cloud.mjs
+      - name: Check the magnetic field and the light of the second picture
+        run: node site/check_field.mjs
       - name: Collect the page and the papers
         run: |
           mkdir _site
-          cp -r site/index.html site/style.css site/*.js site/favicon.svg site/og.png site/fonts _site/
+          cp -r site/index.html site/style.css site/*.js site/favicon.svg site/og.png site/hole.jpg site/fonts _site/
           mkdir _site/icons && cp site/icons/LICENSE.md _site/icons/
           cp paper/letter.pdf paper/supplement.pdf _site/
       - uses: actions/configure-pages@v6

@@ -124,6 +124,38 @@
   </div>
 </section>
 
+<section class="field">
+  <canvas id="hole" tabindex="0" role="img" aria-label="A black hole with glowing gas around it, and magnetic field lines drawn as threads of light. White threads enter the horizon, gray ones pass by. As the spin grows, fewer threads enter. Turn the picture with the arrow keys or by dragging."></canvas>
+  <img class="photo" src="hole.jpg" alt="A black hole with glowing gas and magnetic field lines around it" loading="lazy" width="1600" height="1000">
+  <div class="inside">
+    <div class="tell">
+      <h2>See the field being pushed out</h2>
+      <p>The threads are magnetic field lines around a black hole without <span class="Q">charge</span>. White ones enter the horizon, gray ones pass by. Raise the <span class="J">spin</span>, and the horizon lets go of them. At the largest <span class="J">spin</span>, it holds none.</p>
+      <div class="result">
+        <svg id="cut" viewBox="-2.2 -1.6 4.4 3.2" role="img" aria-label="The same field lines in a cut through the axis of the black hole"></svg>
+        <div><p id="f-count" class="count"></p><p class="note">of the flux without spin still goes through the horizon</p></div>
+      </div>
+      <div class="set">
+        <p class="name"><label for="f-spin" class="J">Spin {{J}}</label> <output id="f-spin-is" for="f-spin"></output></p>
+        <input id="f-spin" class="J" type="range" min="0" max="1" step="0.005" value="0">
+        <p class="name"><label for="f-strength">Strength of the field</label></p>
+        <input id="f-strength" type="range" min="-1.2" max="1.2" step="0.05" value="0">
+        <p class="name"><label for="f-angle">Viewing angle</label> <output id="f-angle-is" for="f-angle"></output></p>
+        <input id="f-angle" type="range" min="5" max="89" step="1" value="82">
+        <p class="switches"><label><input id="f-gas" type="checkbox" role="switch" checked>Glowing gas</label><label><input id="f-bend" type="checkbox" role="switch" checked>Bent light</label></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="row quiet">
+  <h2>How this picture is made</h2>
+  <div>
+    <p>The field is Robert Wald’s exact solution for a weak field in empty space that is uniform far from the black hole. For a horizon of fixed <span class="A">area</span>, its flux through half of the horizon falls exactly like {{share}}. The picture follows the light of every pixel back along its curved path around the spinning black hole. The gas is there to look at: its light is computed, its effect on the field is left out. The threads are the field lines of one plane through the axis, the plane that faces you. The small drawing shows the same plane without bent light.</p>
+    <p>Physicists call this the Meissner effect of black holes, after the way a superconductor pushes out a magnetic field. The Letter proves a limit for the flux that holds for strong fields too, and for black holes that change with time.</p>
+  </div>
+</section>
+
 <section class="row">
   <h2>Read and check</h2>
   <ul class="links">
@@ -134,7 +166,7 @@
 </section>
 
 <section class="row quiet">
-  <h2>About the picture</h2>
+  <h2>About the dome</h2>
   <div>
     <p>When the <span class="L">cosmological constant</span> moves, each horizon keeps its <span class="A">area</span>, its shape, and its rotation, and only the strength of its field changes. A dot fades where no such horizon exists. The line on the dome marks the extreme black holes of Kerr and Newman and their relatives in other universes.</p>
   </div>

@@ -22,7 +22,7 @@ The Letter also bounds the electric and magnetic fields normal to an uncharged h
 | `paper/supplement.tex` | the Supplemental Material |
 | `code/` | the checks and the programs that draw the figures |
 | `code/output.txt` | the output of all checks |
-| `site/` | the web page; `make_cloud.mjs` computes the horizons in its picture, `check_cloud.mjs` checks them, `formulas.py` typesets the formulas, `build.py` assembles `index.html` |
+| `site/` | the web page; `make_cloud.mjs` computes the horizons in its picture, `check_cloud.mjs` checks them, `formulas.py` typesets the formulas, `build.py` assembles `index.html`; `field.js` has the formulas of the black hole in a magnetic field, `check_field.mjs` checks them against known results, `hole.js` draws it |
 
 ## Run the checks
 

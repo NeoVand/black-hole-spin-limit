@@ -152,6 +152,9 @@ function start() {
   });
 }
 
+// the second picture is loaded when the reader comes near it
+new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); import('./meissner.js'); } }, { rootMargin: '700px' }).observe($('.field'));
+
 const button = $('#theme');
 const isNight = () => root.dataset.theme ? root.dataset.theme === 'night' : matchMedia('(prefers-color-scheme: dark)').matches;
 function themeWord() {
