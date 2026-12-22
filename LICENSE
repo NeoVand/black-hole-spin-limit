@@ -1,3 +1,16 @@
+The MIT License below covers only the programs in this repository: the folder
+code/, the source of the web page in site/, build.sh, requirements.txt, and the
+workflow in .github/.
+
+It does not cover the paper: the Letter, the Supplemental Material, and their
+figures and references in the folder paper/, and copies of them elsewhere, for
+example on the web page.
+Copyright (c) 2026 Mostafa Mohsenvand. All rights reserved.
+
+The typeface in site/fonts/ has its own license, site/fonts/OFL.txt.
+
+------------------------------------------------------------------------------
+
 MIT License
 
 Copyright (c) 2026 Mostafa Mohsenvand

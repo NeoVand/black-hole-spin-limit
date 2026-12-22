@@ -57,4 +57,8 @@ With `--figures` the figures are drawn again, which needs a LaTeX installation.
 
 `./build.sh review` also makes `review/review.pdf`, one file with the Letter and the supplement in large type with line numbers.
 
-The programs are available under the MIT license.
+## License
+
+The programs and the source of the web page are available under the MIT license. The license does not cover the paper: the
+Letter, the Supplemental Material, and their figures, © 2026 Mostafa Mohsenvand, all rights reserved. The typeface of the web
+page has [its own license](site/fonts/OFL.txt). See [LICENSE](LICENSE).
