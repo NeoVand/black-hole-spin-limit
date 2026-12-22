@@ -1,4 +1,5 @@
 """Puts the formulas (math/*.svg, made by formulas.py) and the icons (icons/*.svg, from Hugeicons) into index.src.html and writes index.html."""
+import hashlib
 import pathlib
 import re
 
@@ -25,4 +26,6 @@ def icon(name):
 html = (here / "index.src.html").read_text()
 html = re.sub(r"\{\{icon:([\w-]+)\}\}", lambda m: icon(m[1]), html)
 html = re.sub(r"\{\{([\w-]+)\}\}", lambda m: formula(m[1]), html)
+for name in ("style.css", "main.js"):       # a changed file gets a new address, so that no browser mixes old and new
+    html = html.replace('"%s"' % name, '"%s?%s"' % (name, hashlib.sha256((here / name).read_bytes()).hexdigest()[:8]))
 (here / "index.html").write_text(html)
